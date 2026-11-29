@@ -8,6 +8,8 @@ Sizes 30 to 38 remain LVGL's Latin-only files because of the flash budget.
 
 Contents: the glyphs of the LVGL files (ASCII 0x20-0x7F, U+00B0, U+2022 and the 61 FontAwesome symbols)
 plus Cyrillic U+0400-U+045F, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+201E (quotation marks) and U+2116 (numero sign).
+T609 added U+00B1 (plus-minus), U+00B5 (micro) and U+00D7 (multiplication sign) for measured values such as
+"22.0 °C ± 0.5 µA × 3"; every glyph, kerning pair, line_height and base_line of the T605 files stayed the same.
 
 How they were made:
 - converter: `lv_font_conv` 1.5.2 (npm), with the options LVGL used for its files. The `Opts:` line of each
