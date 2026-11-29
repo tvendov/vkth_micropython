@@ -95,7 +95,9 @@ SRC_THIRDPARTY_C += $(LVGL_SRC_C)
 SRC_CXX += $(LVGL_THORVG_SRC_CXX)
 SRC_THIRDPARTY_C += lib/lv_bindings/ext_mod/lvgl/mem_core.c
 $(LVGL_MPY_OBJ): CFLAGS += -include $(BOARD_DIR)/lvgl_binding_compat.h
-$(LVGL_THORVG_OBJ): CXXFLAGS += $(LVGL_CFLAGS) -DTHORVG_DISABLE_SVG_LOADER=1 \
+# Keep the FSP headers used by the C++ adapter in C++17 mode.
+# Newer GCC defaults deprecate their volatile increments under -Werror.
+$(LVGL_THORVG_OBJ): CXXFLAGS += $(LVGL_CFLAGS) -std=gnu++17 -DTHORVG_DISABLE_SVG_LOADER=1 \
 	-fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit \
 	-fno-single-precision-constant
 QSTR_GLOBAL_DEPENDENCIES += $(LVGL_MPY)
