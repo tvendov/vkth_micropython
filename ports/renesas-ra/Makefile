@@ -91,7 +91,13 @@ $(LVGL_SPRINTF_OBJ): CFLAGS += -fno-single-precision-constant
 # C requires float arguments passed through "..." to be promoted to double.
 $(LVGL_VARIADIC_FLOAT_OBJ): CFLAGS += -Wno-error=double-promotion
 endif
-SRC_THIRDPARTY_C += $(LVGL_SRC_C)
+# Board fonts: $(BOARD_DIR)/lvgl_fonts/lv_font_montserrat_NN.c replaces LVGL's file of the
+# same name (same symbol, same Latin glyphs, plus Cyrillic; see lvgl_fonts/README.md).
+LVGL_BOARD_FONT_SRC_C = $(wildcard $(BOARD_DIR)/lvgl_fonts/*.c)
+LVGL_SRC_C := $(filter-out $(addprefix lib/lv_bindings/lib/lvgl/src/font/,$(notdir $(LVGL_BOARD_FONT_SRC_C))),$(LVGL_SRC_C))
+LVGL_BOARD_FONT_OBJ = $(addprefix $(BUILD)/,$(LVGL_BOARD_FONT_SRC_C:.c=.o))
+$(LVGL_BOARD_FONT_OBJ): CFLAGS += -DLV_LVGL_H_INCLUDE_SIMPLE -I$(LVGL_DIR)
+SRC_THIRDPARTY_C += $(LVGL_SRC_C) $(LVGL_BOARD_FONT_SRC_C)
 SRC_CXX += $(LVGL_THORVG_SRC_CXX)
 SRC_THIRDPARTY_C += lib/lv_bindings/ext_mod/lvgl/mem_core.c
 $(LVGL_MPY_OBJ): CFLAGS += -include $(BOARD_DIR)/lvgl_binding_compat.h
