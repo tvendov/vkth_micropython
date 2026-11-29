@@ -79,4 +79,4 @@
 	url = https://github.com/ARM-software/CMSIS-DSP.git
 [submodule "lib/lv_bindings"]
 	path = lib/lv_bindings
-	url = https://github.com/lvgl-micropython/lvgl_micropython.git
+	url = https://github.com/tvendov/lvgl_micropython.git
