@@ -17,6 +17,7 @@ void rtc_alarm_periodic_isr(void);
 void rtc_carry_isr(void);
 void agt_int_isr(void);
 void r_icu_isr(void);
+void ra_icu_isr(void);
 void spi_rxi_isr(void);
 void spi_txi_isr(void);
 void spi_tei_isr(void);

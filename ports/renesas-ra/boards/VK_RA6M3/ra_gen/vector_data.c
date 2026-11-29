@@ -25,10 +25,10 @@ BSP_DONT_REMOVE const fsp_vector_t g_vector_table[BSP_ICU_VECTOR_MAX_ENTRIES] BS
     [14] = rtc_carry_isr,         /* RTC CARRY (Carry interrupt) */
     [15] = agt_int_isr,         /* AGT0 INT (AGT interrupt) */
     [16] = agt_int_isr,         /* AGT1 INT (AGT interrupt) */
-    [17] = r_icu_isr,         /* ICU IRQ7 (External pin interrupt 7) */
-    [18] = r_icu_isr,         /* ICU IRQ11 (External pin interrupt 11) */
-    [19] = r_icu_isr,         /* ICU IRQ12 (External pin interrupt 12) */
-    [20] = r_icu_isr,         /* ICU IRQ13 (External pin interrupt 13) */
+    [17] = ra_icu_isr,        /* ICU IRQ7 (External pin interrupt 7) - port handler (Pin.irq), ra/ra_icu.c */
+    [18] = r_icu_isr,         /* ICU IRQ11 (External pin interrupt 11) - FSP r_icu: FT5x06 touch INT P708, machine_lcd.c callback_icu */
+    [19] = ra_icu_isr,        /* ICU IRQ12 (External pin interrupt 12) - port handler (Pin.irq), ra/ra_icu.c */
+    [20] = ra_icu_isr,        /* ICU IRQ13 (External pin interrupt 13) - port handler (Pin.irq), ra/ra_icu.c */
     [21] = spi_rxi_isr,         /* SPI1 RXI (Receive buffer full) */
     [22] = spi_txi_isr,         /* SPI1 TXI (Transmit buffer empty) */
     [23] = spi_tei_isr,         /* SPI1 TEI (Transmission complete event) */

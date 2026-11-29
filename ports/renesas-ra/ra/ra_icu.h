@@ -58,6 +58,7 @@ void ra_icu_set_bounce(uint8_t irq_no, uint32_t bounce);
 void ra_icu_init(void);
 void ra_icu_deinit(void);
 void ra_icu_swint(uint8_t irq_no);
+void ra_icu_isr(void);
 void r_icu_isr(void);
 
 #endif /* RA_RA_ICU_H_ */

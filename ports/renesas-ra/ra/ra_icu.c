@@ -990,9 +990,16 @@ void ra_icu_swint(uint8_t irq_no) {
     }
 }
 
-__WEAK void r_icu_isr(void) {
+/* The port's ICU pin interrupt handler (Pin.irq / ExtInt). A board that also links FSP's r_icu.c (whose strong
+ * r_icu_isr replaces the weak one below and knows only the channels opened with R_ICU_ExternalIrqOpen) puts
+ * ra_icu_isr in the vector-table slots of the IRQ channels the port owns (VK_RA6M3: IRQ7 / IRQ12 / IRQ13). */
+void ra_icu_isr(void) {
     IRQn_Type irq = R_FSP_CurrentIrqGet();
     uint32_t irq_no = (uint32_t)irq_to_ch[(uint32_t)irq];
     R_BSP_IrqStatusClear(irq);
     ra_icu_callback(irq_no);
+}
+
+__WEAK void r_icu_isr(void) {
+    ra_icu_isr();
 }
