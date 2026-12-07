@@ -555,6 +555,22 @@ void ra_gpt_timer_set_duty(uint32_t ch, uint8_t id, uint32_t duty) {
     if ((!gpt_reg) || (ch >= GPT_CH_SIZE)) {
         return;
     } else {
+        // 0 % and 100 % use the GPT forced duty (GTUDDTYC.OxDTY = 2 / 3): the output stays
+        // low / high with no compare-match spike. A compare value can not do this: GTCCR = 0
+        // and GTCCR = GTPR both leave a one-count pulse in every period.
+        uint32_t period = gpt_reg->GTPR + 1;
+        uint32_t forced = 0;
+        if (duty == 0) {
+            forced = 2;
+        } else if (duty >= period) {
+            forced = 3;
+            duty = period;          // GTCCR = GTPR, so the duty read back is 100 %
+        }
+        if (id == 'A') {
+            gpt_reg->GTUDDTYC_b.OADTY = forced;
+        } else {
+            gpt_reg->GTUDDTYC_b.OBDTY = forced;
+        }
         if (gpt_reg->GTCR_b.CST) {
             gpt_reg->GTCCR[(id == 'A')? 2 : 3] = duty? duty - 1 : duty;
         } else {
@@ -662,11 +678,13 @@ void ra_gpt_timer_deinit(uint32_t pwm_pin, uint32_t ch, uint8_t id) {
     if (id == 'A') {
         gpt_reg->GTIOR_b.OAE = 0;
         gpt_reg->GTIOR_b.GTIOA = 0;
+        gpt_reg->GTUDDTYC_b.OADTY = 0;
         gpt_reg->GTCCR[0] = 0;
         gpt_reg->GTCCR[2] = 0;
     } else {
         gpt_reg->GTIOR_b.OBE = 0;
         gpt_reg->GTIOR_b.GTIOB = 0;
+        gpt_reg->GTUDDTYC_b.OBDTY = 0;
         gpt_reg->GTCCR[1] = 0;
         gpt_reg->GTCCR[3] = 0;
     }

@@ -161,16 +161,6 @@ __attribute__((weak)) bool machine_encoder_gpt_active(uint32_t ch) {
     return false;
 }
 
-static uint8_t mp_machine_pwm_channel_has_other_active(const machine_pwm_obj_t *self) {
-    for (int i = 0; i < MP_ARRAY_SIZE(machine_pwm_obj); i++) {
-        machine_pwm_obj_t *pwm = &machine_pwm_obj[i];
-        if ((pwm != self) && (pwm->ch == self->ch) && pwm->active) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 static void mp_machine_pwm_channel_set_freq(uint8_t ch, uint32_t freq) {
     for (int i = 0; i < MP_ARRAY_SIZE(machine_pwm_obj); i++) {
         if (machine_pwm_obj[i].ch == ch) {
@@ -368,13 +358,8 @@ static void mp_machine_pwm_duty_set(machine_pwm_obj_t *self, mp_int_t duty) {
             }
         } else {
             self->duty = 0;
-            if (self->active) {
-                if (!mp_machine_pwm_channel_has_other_active(self)) {
-                    ra_gpt_timer_stop(self->ch);
-                }
-                ra_gpt_timer_set_duty(self->ch, self->id, 0);
-                self->active = 0;
-            } else if (self->freq) {
+            // Forced 0 % keeps the output low; stopping the counter would freeze it at any level.
+            if (self->active || self->freq) {
                 ra_gpt_timer_set_duty(self->ch, self->id, 0);
             }
         }
@@ -406,13 +391,8 @@ static void mp_machine_pwm_duty_set_u16(machine_pwm_obj_t *self, mp_int_t duty_u
             }
         } else {
             self->duty = 0;
-            if (self->active) {
-                if (!mp_machine_pwm_channel_has_other_active(self)) {
-                    ra_gpt_timer_stop(self->ch);
-                }
-                ra_gpt_timer_set_duty(self->ch, self->id, 0);
-                self->active = 0;
-            } else if (self->freq) {
+            // Forced 0 % keeps the output low; stopping the counter would freeze it at any level.
+            if (self->active || self->freq) {
                 ra_gpt_timer_set_duty(self->ch, self->id, 0);
             }
         }
@@ -446,13 +426,8 @@ static void mp_machine_pwm_duty_set_ns(machine_pwm_obj_t *self, mp_int_t duty_ns
         }
     } else {
         self->duty = 0;
-        if (self->active) {
-            if (!mp_machine_pwm_channel_has_other_active(self)) {
-                ra_gpt_timer_stop(self->ch);
-            }
-            ra_gpt_timer_set_duty(self->ch, self->id, 0);
-            self->active = 0;
-        } else if (self->freq) {
+        // Forced 0 % keeps the output low; stopping the counter would freeze it at any level.
+        if (self->active || self->freq) {
             ra_gpt_timer_set_duty(self->ch, self->id, 0);
         }
     }
