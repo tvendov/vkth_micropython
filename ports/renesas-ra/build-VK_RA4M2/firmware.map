@@ -3874,7 +3874,7 @@ Linker script and memory map
                 0x00000040      0x180 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/vector_data.o
                 0x00000040                g_vector_table
                 0x000001c0                        __Vectors_End = .
-                0x2000f7e0                        __end__ = .
+                0x2000f800                        __end__ = .
                 0x00000400                        . = (__ROM_Start + 0x400)
  *fill*         0x000001c0      0x240 ff
  *(.rom_registers*)
@@ -16738,7 +16738,7 @@ FLASH_OP        0x0005fa7c      0x1f0
  .fsp_dtc_vector_table
                 0x20000000      0x180 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_dtc/r_dtc.o
 
-.data           0x20000180      0x8e0 load address 0x0005fc74
+.data           0x20000180      0x8f8 load address 0x0005fc74
                 0x20000180                        _sidata = .
                 0x20000180                        _sdata = .
                 0x20000180                        __data_start__ = .
@@ -16791,772 +16791,772 @@ FLASH_OP        0x0005fa7c      0x1f0
  .data.machine_dac_obj
                 0x20000390       0x20 build-VK_RA4M2/machine_dac.o
  .data.machine_i2c_obj
-                0x200003b0       0x60 build-VK_RA4M2/machine_i2c.o
+                0x200003b0       0x78 build-VK_RA4M2/machine_i2c.o
  .data.machine_hard_spi_obj
-                0x20000410       0x80 build-VK_RA4M2/machine_spi.o
+                0x20000428       0x80 build-VK_RA4M2/machine_spi.o
  .data.machine_ws2812_obj
-                0x20000490       0x34 build-VK_RA4M2/machine_ws2812.o
+                0x200004a8       0x34 build-VK_RA4M2/machine_ws2812.o
  .data.deviceClockSelect
-                0x200004c4        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
+                0x200004dc        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
  .data.devicePowerSelect
-                0x200004c5        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
- *fill*         0x200004c6        0x2 
+                0x200004dd        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
+ *fill*         0x200004de        0x2 
  .data.s_callbacks
-                0x200004c8       0x14 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x200004e0       0x14 build-VK_RA4M2/lorawan/mod_lorawan.o
  .data.s_primitives
-                0x200004dc       0x10 build-VK_RA4M2/lorawan/mod_lorawan.o
- *fill*         0x200004ec        0x4 
+                0x200004f4       0x10 build-VK_RA4M2/lorawan/mod_lorawan.o
+ *fill*         0x20000504        0x4 
  .data.g_lorawan_stats
-                0x200004f0       0xb0 build-VK_RA4M2/lorawan/mod_lorawan.o
-                0x200004f0                g_lorawan_stats
+                0x20000508       0xb0 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x20000508                g_lorawan_stats
  .data.KeyAddrList
-                0x200005a0       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
+                0x200005b8       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
  .data.EU868_DutyCycleEnabled
-                0x200005b4        0x1 build-VK_RA4M2/lorawan/mac/region/RegionEU868.o
-                0x200005b4                EU868_DutyCycleEnabled
+                0x200005cc        0x1 build-VK_RA4M2/lorawan/mac/region/RegionEU868.o
+                0x200005cc                EU868_DutyCycleEnabled
  .data.MaxPayloadLength
-                0x200005b5        0x1 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x200005b5                MaxPayloadLength
+                0x200005cd        0x1 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x200005cd                MaxPayloadLength
  .data.OperatingMode
-                0x200005b6        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
- *fill*         0x200005b7        0x1 
- .data.next     0x200005b8        0x4 build-VK_RA4M2/lorawan/boards/mcu/utilities.o
-                0x200005bc                        . = ALIGN (0x4)
+                0x200005ce        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+ *fill*         0x200005cf        0x1 
+ .data.next     0x200005d0        0x4 build-VK_RA4M2/lorawan/boards/mcu/utilities.o
+                0x200005d4                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array)
                 [!provide]                        PROVIDE (__preinit_array_end = .)
-                0x200005bc                        . = ALIGN (0x4)
-                0x200005bc                        PROVIDE (__init_array_start = .)
+                0x200005d4                        . = ALIGN (0x4)
+                0x200005d4                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array)
-                0x200005bc                        PROVIDE (__init_array_end = .)
-                0x200005bc                        . = ALIGN (0x4)
+                0x200005d4                        PROVIDE (__init_array_end = .)
+                0x200005d4                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array)
                 [!provide]                        PROVIDE (__fini_array_end = .)
  *(.jcr*)
-                0x200005bc                        . = ALIGN (0x4)
-                0x200005bc                        __Code_In_RAM_Start = .
+                0x200005d4                        . = ALIGN (0x4)
+                0x200005d4                        __Code_In_RAM_Start = .
  *(.code_in_ram*)
- .code_in_ram   0x200005bc      0x48c build-VK_RA4M2/lib/fsp/ra/fsp/src/r_flash_hp/r_flash_hp.o
+ .code_in_ram   0x200005d4      0x48c build-VK_RA4M2/lib/fsp/ra/fsp/src/r_flash_hp/r_flash_hp.o
  .code_in_ram.__stub
-                0x20000a48       0x18 linker stubs
-                0x20000a60                        __Code_In_RAM_End = .
-                0x20000a60                        __data_end__ = .
-                0x20000a60                        _edata = .
+                0x20000a60       0x18 linker stubs
+                0x20000a78                        __Code_In_RAM_End = .
+                0x20000a78                        __data_end__ = .
+                0x20000a78                        _edata = .
 
-.igot.plt       0x20000a60        0x0 load address 0x00060554
- .igot.plt      0x20000a60        0x0 build-VK_RA4M2/py/nlr.o
+.igot.plt       0x20000a78        0x0 load address 0x0006056c
+ .igot.plt      0x20000a78        0x0 build-VK_RA4M2/py/nlr.o
 
-.noinit         0x20000a60       0x1c load address 0x00060554
-                0x20000a60                        . = ALIGN (0x4)
-                0x20000a60                        __noinit_start = .
+.noinit         0x20000a78       0x1c load address 0x0006056c
+                0x20000a78                        . = ALIGN (0x4)
+                0x20000a78                        __noinit_start = .
  *(.noinit*)
- .noinit        0x20000a60       0x1c build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_clocks.o
-                0x20000a7c                        __noinit_end = .
+ .noinit        0x20000a78       0x1c build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                0x20000a94                        __noinit_end = .
 
-.ble_noinit     0x20000a7c        0x0 load address 0x00060554
-                0x20000a7c                        . = ALIGN (0x4)
-                0x20000a7c                        __ble_noinit_start = .
+.ble_noinit     0x20000a94        0x0 load address 0x0006056c
+                0x20000a94                        . = ALIGN (0x4)
+                0x20000a94                        __ble_noinit_start = .
  *(.ble_noinit*)
-                0x20000a7c                        __ble_noinit_end = .
+                0x20000a94                        __ble_noinit_end = .
 
-.bss            0x20000a80     0xed60 load address 0x00060554
-                0x20000a80                        . = ALIGN (0x4)
-                0x20000a80                        _sbss = .
-                0x20000a80                        __bss_start__ = .
+.bss            0x20000aa0     0xed60 load address 0x0006056c
+                0x20000aa0                        . = ALIGN (0x4)
+                0x20000aa0                        _sbss = .
+                0x20000aa0                        __bss_start__ = .
  *(.bss*)
  .bss.mp_state_ctx
-                0x20000a80      0x330 build-VK_RA4M2/py/mpstate.o
-                0x20000a80                mp_state_ctx
+                0x20000aa0      0x330 build-VK_RA4M2/py/mpstate.o
+                0x20000aa0                mp_state_ctx
  .bss.machine_i2c_target_obj
-                0x20000db0       0x30 build-VK_RA4M2/extmod/machine_i2c_target.o
+                0x20000dd0       0x30 build-VK_RA4M2/extmod/machine_i2c_target.o
  .bss.machine_i2c_target_data
-                0x20000de0       0x28 build-VK_RA4M2/extmod/machine_i2c_target.o
+                0x20000e00       0x28 build-VK_RA4M2/extmod/machine_i2c_target.o
  .bss.mp_asyncio_context
-                0x20000e08        0x4 build-VK_RA4M2/extmod/modasyncio.o
-                0x20000e08                mp_asyncio_context
+                0x20000e28        0x4 build-VK_RA4M2/extmod/modasyncio.o
+                0x20000e28                mp_asyncio_context
  .bss.reset_cause
-                0x20000e0c        0x4 build-VK_RA4M2/extmod/modmachine.o
+                0x20000e2c        0x4 build-VK_RA4M2/extmod/modmachine.o
  .bss.yasmarang_dat
-                0x20000e10        0x1 build-VK_RA4M2/extmod/modrandom.o
- *fill*         0x20000e11        0x1 
- .bss.Fsid      0x20000e12        0x2 build-VK_RA4M2/lib/oofatfs/ff.o
- .bss.rl        0x20000e14       0x1c build-VK_RA4M2/shared/readline/readline.o
+                0x20000e30        0x1 build-VK_RA4M2/extmod/modrandom.o
+ *fill*         0x20000e31        0x1 
+ .bss.Fsid      0x20000e32        0x2 build-VK_RA4M2/lib/oofatfs/ff.o
+ .bss.rl        0x20000e34       0x1c build-VK_RA4M2/shared/readline/readline.o
  .bss.repl_display_debugging_info
-                0x20000e30        0x1 build-VK_RA4M2/shared/runtime/pyexec.o
+                0x20000e50        0x1 build-VK_RA4M2/shared/runtime/pyexec.o
  .bss.pyexec_mode_kind
-                0x20000e31        0x1 build-VK_RA4M2/shared/runtime/pyexec.o
-                0x20000e31                pyexec_mode_kind
- *fill*         0x20000e32        0x2 
+                0x20000e51        0x1 build-VK_RA4M2/shared/runtime/pyexec.o
+                0x20000e51                pyexec_mode_kind
+ *fill*         0x20000e52        0x2 
  .bss.soft_timer_heap
-                0x20000e34        0x4 build-VK_RA4M2/shared/runtime/softtimer.o
+                0x20000e54        0x4 build-VK_RA4M2/shared/runtime/softtimer.o
  .bss.soft_timer_next
-                0x20000e38        0x4 build-VK_RA4M2/shared/runtime/softtimer.o
-                0x20000e38                soft_timer_next
+                0x20000e58        0x4 build-VK_RA4M2/shared/runtime/softtimer.o
+                0x20000e58                soft_timer_next
  .bss.usbd_task_node.1
-                0x20000e3c        0x8 build-VK_RA4M2/shared/tinyusb/mp_usbd.o
+                0x20000e5c        0x8 build-VK_RA4M2/shared/tinyusb/mp_usbd.o
  .bss.in_usbd_task
-                0x20000e44        0x1 build-VK_RA4M2/shared/tinyusb/mp_usbd.o
+                0x20000e64        0x1 build-VK_RA4M2/shared/tinyusb/mp_usbd.o
  .bss.cdc_connected_flush_delay
-                0x20000e45        0x1 build-VK_RA4M2/shared/tinyusb/mp_usbd_cdc.o
+                0x20000e65        0x1 build-VK_RA4M2/shared/tinyusb/mp_usbd_cdc.o
  .bss.cdc_itf_pending
-                0x20000e46        0x1 build-VK_RA4M2/shared/tinyusb/mp_usbd_cdc.o
- *fill*         0x20000e47        0x1 
+                0x20000e66        0x1 build-VK_RA4M2/shared/tinyusb/mp_usbd_cdc.o
+ *fill*         0x20000e67        0x1 
  .bss.desc_wstr.0
-                0x20000e48       0x42 build-VK_RA4M2/shared/tinyusb/mp_usbd_descriptor.o
- *fill*         0x20000e8a        0x2 
+                0x20000e68       0x42 build-VK_RA4M2/shared/tinyusb/mp_usbd_descriptor.o
+ *fill*         0x20000eaa        0x2 
  .bss.g_bsp_group_irq_sources
-                0x20000e8c       0x40 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
-                0x20000e8c                g_bsp_group_irq_sources
+                0x20000eac       0x40 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+                0x20000eac                g_bsp_group_irq_sources
  .bss.g_protect_pfswe_counter
-                0x20000ecc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_io.o
-                0x20000ecc                g_protect_pfswe_counter
+                0x20000eec        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_io.o
+                0x20000eec                g_protect_pfswe_counter
  .bss.gp_renesas_isr_context
-                0x20000ed0      0x180 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_irq.o
-                0x20000ed0                gp_renesas_isr_context
+                0x20000ef0      0x180 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_irq.o
+                0x20000ef0                gp_renesas_isr_context
  .bss.g_protect_counters
-                0x20001050        0x8 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
-                0x20001050                g_protect_counters
+                0x20001070        0x8 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+                0x20001070                g_protect_counters
  .bss.g_dtc_state_initialized.0
-                0x20001058        0x1 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_dtc/r_dtc.o
- *fill*         0x20001059        0x3 
+                0x20001078        0x1 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_dtc/r_dtc.o
+ *fill*         0x20001079        0x3 
  .bss.gp_prv_agt_periods
-                0x2000105c       0x18 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_agt/r_agt.o
- .bss.adc_vref  0x20001074        0x1 build-VK_RA4M2/ra/ra_adc.o
- *fill*         0x20001075        0x3 
+                0x2000107c       0x18 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_agt/r_agt.o
+ .bss.adc_vref  0x20001094        0x1 build-VK_RA4M2/ra/ra_adc.o
+ *fill*         0x20001095        0x3 
  .bss.s_dac_stream_timer_iels_saved
-                0x20001078        0x4 build-VK_RA4M2/ra/ra_dac.o
+                0x20001098        0x4 build-VK_RA4M2/ra/ra_dac.o
  .bss.s_dac_stream_timer_irq
-                0x2000107c        0x1 build-VK_RA4M2/ra/ra_dac.o
+                0x2000109c        0x1 build-VK_RA4M2/ra/ra_dac.o
  .bss.s_dac_stream_timer_iels_detached
-                0x2000107d        0x1 build-VK_RA4M2/ra/ra_dac.o
- *fill*         0x2000107e        0x2 
+                0x2000109d        0x1 build-VK_RA4M2/ra/ra_dac.o
+ *fill*         0x2000109e        0x2 
  .bss.s_dac_stream_timer_freq
-                0x20001080        0x4 build-VK_RA4M2/ra/ra_dac.o
+                0x200010a0        0x4 build-VK_RA4M2/ra/ra_dac.o
  .bss.s_dac_stream_timer_users
-                0x20001084        0x1 build-VK_RA4M2/ra/ra_dac.o
- *fill*         0x20001085        0x3 
+                0x200010a4        0x1 build-VK_RA4M2/ra/ra_dac.o
+ *fill*         0x200010a5        0x3 
  .bss.s_pair_reservation
-                0x20001088        0x4 build-VK_RA4M2/ra/ra_dac.o
- .bss.s_pair    0x2000108c       0x44 build-VK_RA4M2/ra/ra_dac.o
+                0x200010a8        0x4 build-VK_RA4M2/ra/ra_dac.o
+ .bss.s_pair    0x200010ac       0x44 build-VK_RA4M2/ra/ra_dac.o
  .bss.ra_dac_last_error
-                0x200010d0        0x8 build-VK_RA4M2/ra/ra_dac.o
+                0x200010f0        0x8 build-VK_RA4M2/ra/ra_dac.o
  .bss.ra_dac_last_stage
-                0x200010d8        0x2 build-VK_RA4M2/ra/ra_dac.o
- *fill*         0x200010da        0x2 
+                0x200010f8        0x2 build-VK_RA4M2/ra/ra_dac.o
+ *fill*         0x200010fa        0x2 
  .bss.ra_dac_stream_state
-                0x200010dc      0x100 build-VK_RA4M2/ra/ra_dac.o
+                0x200010fc      0x100 build-VK_RA4M2/ra/ra_dac.o
  .bss.flash_buf
-                0x200011dc      0x800 build-VK_RA4M2/ra/ra_flash.o
+                0x200011fc      0x800 build-VK_RA4M2/ra/ra_flash.o
  .bss.g_b_flash_event_write_complete
-                0x200019dc        0x1 build-VK_RA4M2/ra/ra_flash.o
+                0x200019fc        0x1 build-VK_RA4M2/ra/ra_flash.o
  .bss.g_b_flash_event_erase_complete
-                0x200019dd        0x1 build-VK_RA4M2/ra/ra_flash.o
+                0x200019fd        0x1 build-VK_RA4M2/ra/ra_flash.o
  .bss.g_b_flash_event_blank
-                0x200019de        0x1 build-VK_RA4M2/ra/ra_flash.o
+                0x200019fe        0x1 build-VK_RA4M2/ra/ra_flash.o
  .bss.g_b_flash_event_not_blank
-                0x200019df        0x1 build-VK_RA4M2/ra/ra_flash.o
+                0x200019ff        0x1 build-VK_RA4M2/ra/ra_flash.o
  .bss.master_tx_dtc
-                0x200019e0       0x28 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a00       0x28 build-VK_RA4M2/ra/ra_i2c.o
  .bss.master_rx_dtc
-                0x20001a08       0x28 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a28       0x28 build-VK_RA4M2/ra/ra_i2c.o
  .bss.bus_fault
-                0x20001a30        0x3 build-VK_RA4M2/ra/ra_i2c.o
- *fill*         0x20001a33        0x1 
- .bss.recovery  0x20001a34       0x28 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a50        0x3 build-VK_RA4M2/ra/ra_i2c.o
+ *fill*         0x20001a53        0x1 
+ .bss.recovery  0x20001a54       0x28 build-VK_RA4M2/ra/ra_i2c.o
  .bss.current_channel
-                0x20001a5c        0x1 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a7c        0x1 build-VK_RA4M2/ra/ra_i2c.o
  .bss.last_stop
-                0x20001a5d        0x1 build-VK_RA4M2/ra/ra_i2c.o
- *fill*         0x20001a5e        0x2 
+                0x20001a7d        0x1 build-VK_RA4M2/ra/ra_i2c.o
+ *fill*         0x20001a7e        0x2 
  .bss.current_xaction_unit
-                0x20001a60        0x4 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a80        0x4 build-VK_RA4M2/ra/ra_i2c.o
  .bss.current_xaction
-                0x20001a64        0x4 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a84        0x4 build-VK_RA4M2/ra/ra_i2c.o
  .bss.iic_slave_mode
-                0x20001a68        0x3 build-VK_RA4M2/ra/ra_i2c.o
-                0x20001a68                iic_slave_mode
- *fill*         0x20001a6b        0x1 
+                0x20001a88        0x3 build-VK_RA4M2/ra/ra_i2c.o
+                0x20001a88                iic_slave_mode
+ *fill*         0x20001a8b        0x1 
  .bss.s_dtc_rx_cfg
-                0x20001a6c        0x8 build-VK_RA4M2/ra/ra_i2c_slave.o
+                0x20001a8c        0x8 build-VK_RA4M2/ra/ra_i2c_slave.o
  .bss.s_dtc_rx_extend
-                0x20001a74        0x1 build-VK_RA4M2/ra/ra_i2c_slave.o
- *fill*         0x20001a75        0x3 
+                0x20001a94        0x1 build-VK_RA4M2/ra/ra_i2c_slave.o
+ *fill*         0x20001a95        0x3 
  .bss.s_dtc_rx_ctrl
-                0x20001a78        0x8 build-VK_RA4M2/ra/ra_i2c_slave.o
+                0x20001a98        0x8 build-VK_RA4M2/ra/ra_i2c_slave.o
  .bss.s_dtc_rx_info
-                0x20001a80       0x10 build-VK_RA4M2/ra/ra_i2c_slave.o
+                0x20001aa0       0x10 build-VK_RA4M2/ra/ra_i2c_slave.o
  .bss.ra_i2c_slave_obj
-                0x20001a90       0xb0 build-VK_RA4M2/ra/ra_i2c_slave.o
+                0x20001ab0       0xb0 build-VK_RA4M2/ra/ra_i2c_slave.o
  .bss.bounce_start
-                0x20001b40       0x40 build-VK_RA4M2/ra/ra_icu.o
+                0x20001b60       0x40 build-VK_RA4M2/ra/ra_icu.o
  .bss.bounce_period
-                0x20001b80       0x40 build-VK_RA4M2/ra/ra_icu.o
+                0x20001ba0       0x40 build-VK_RA4M2/ra/ra_icu.o
  .bss.bounce_flag
-                0x20001bc0       0x10 build-VK_RA4M2/ra/ra_icu.o
+                0x20001be0       0x10 build-VK_RA4M2/ra/ra_icu.o
  .bss.icu_params
-                0x20001bd0       0x40 build-VK_RA4M2/ra/ra_icu.o
- .bss.icu_cbs   0x20001c10       0x40 build-VK_RA4M2/ra/ra_icu.o
+                0x20001bf0       0x40 build-VK_RA4M2/ra/ra_icu.o
+ .bss.icu_cbs   0x20001c30       0x40 build-VK_RA4M2/ra/ra_icu.o
  .bss.irq_to_ch
-                0x20001c50       0x4f build-VK_RA4M2/ra/ra_int.o
-                0x20001c50                irq_to_ch
- *fill*         0x20001c9f        0x1 
+                0x20001c70       0x4f build-VK_RA4M2/ra/ra_int.o
+                0x20001c70                irq_to_ch
+ *fill*         0x20001cbf        0x1 
  .bss.ra_rtc_param_period
-                0x20001ca0        0x4 build-VK_RA4M2/ra/ra_rtc.o
-                0x20001ca0                ra_rtc_param_period
+                0x20001cc0        0x4 build-VK_RA4M2/ra/ra_rtc.o
+                0x20001cc0                ra_rtc_param_period
  .bss.ra_rtc_func_period
-                0x20001ca4        0x4 build-VK_RA4M2/ra/ra_rtc.o
-                0x20001ca4                ra_rtc_func_period
+                0x20001cc4        0x4 build-VK_RA4M2/ra/ra_rtc.o
+                0x20001cc4                ra_rtc_func_period
  .bss.ra_rtc_param_alarm
-                0x20001ca8        0x4 build-VK_RA4M2/ra/ra_rtc.o
-                0x20001ca8                ra_rtc_param_alarm
+                0x20001cc8        0x4 build-VK_RA4M2/ra/ra_rtc.o
+                0x20001cc8                ra_rtc_param_alarm
  .bss.ra_rtc_func_alarm
-                0x20001cac        0x4 build-VK_RA4M2/ra/ra_rtc.o
-                0x20001cac                ra_rtc_func_alarm
+                0x20001ccc        0x4 build-VK_RA4M2/ra/ra_rtc.o
+                0x20001ccc                ra_rtc_func_alarm
  .bss.subclock_shared
-                0x20001cb0        0x1 build-VK_RA4M2/ra/ra_rtc.o
+                0x20001cd0        0x1 build-VK_RA4M2/ra/ra_rtc.o
  .bss.subclock_verified
-                0x20001cb1        0x1 build-VK_RA4M2/ra/ra_rtc.o
+                0x20001cd1        0x1 build-VK_RA4M2/ra/ra_rtc.o
  .bss.rtc_fault
-                0x20001cb2        0x1 build-VK_RA4M2/ra/ra_rtc.o
- *fill*         0x20001cb3        0x1 
- .bss.rx_fifo   0x20001cb4       0x48 build-VK_RA4M2/ra/ra_sci.o
- .bss.tx_fifo   0x20001cfc       0x48 build-VK_RA4M2/ra/ra_sci.o
- .bss.rx_buf    0x20001d44      0x300 build-VK_RA4M2/ra/ra_sci.o
- .bss.tx_buf    0x20002044      0x180 build-VK_RA4M2/ra/ra_sci.o
- .bss.ch_9bit   0x200021c4        0x3 build-VK_RA4M2/ra/ra_sci.o
+                0x20001cd2        0x1 build-VK_RA4M2/ra/ra_rtc.o
+ *fill*         0x20001cd3        0x1 
+ .bss.rx_fifo   0x20001cd4       0x48 build-VK_RA4M2/ra/ra_sci.o
+ .bss.tx_fifo   0x20001d1c       0x48 build-VK_RA4M2/ra/ra_sci.o
+ .bss.rx_buf    0x20001d64      0x300 build-VK_RA4M2/ra/ra_sci.o
+ .bss.tx_buf    0x20002064      0x180 build-VK_RA4M2/ra/ra_sci.o
+ .bss.ch_9bit   0x200021e4        0x3 build-VK_RA4M2/ra/ra_sci.o
  .bss.sci_rxi_cb_owner
-                0x200021c7        0x3 build-VK_RA4M2/ra/ra_sci.o
- *fill*         0x200021ca        0x2 
+                0x200021e7        0x3 build-VK_RA4M2/ra/ra_sci.o
+ *fill*         0x200021ea        0x2 
  .bss.sci_rxi_cb
-                0x200021cc        0xc build-VK_RA4M2/ra/ra_sci.o
- .bss.sci_txi_cb_owner
-                0x200021d8        0x3 build-VK_RA4M2/ra/ra_sci.o
- *fill*         0x200021db        0x1 
- .bss.sci_txi_cb
-                0x200021dc        0xc build-VK_RA4M2/ra/ra_sci.o
- .bss.sci_tei_cb_owner
-                0x200021e8        0x3 build-VK_RA4M2/ra/ra_sci.o
- *fill*         0x200021eb        0x1 
- .bss.sci_tei_cb
                 0x200021ec        0xc build-VK_RA4M2/ra/ra_sci.o
- .bss.sci_cb    0x200021f8        0xc build-VK_RA4M2/ra/ra_sci.o
+ .bss.sci_txi_cb_owner
+                0x200021f8        0x3 build-VK_RA4M2/ra/ra_sci.o
+ *fill*         0x200021fb        0x1 
+ .bss.sci_txi_cb
+                0x200021fc        0xc build-VK_RA4M2/ra/ra_sci.o
+ .bss.sci_tei_cb_owner
+                0x20002208        0x3 build-VK_RA4M2/ra/ra_sci.o
+ *fill*         0x2000220b        0x1 
+ .bss.sci_tei_cb
+                0x2000220c        0xc build-VK_RA4M2/ra/ra_sci.o
+ .bss.sci_cb    0x20002218        0xc build-VK_RA4M2/ra/ra_sci.o
  .bss.ra_sci_owner
-                0x20002204        0x3 build-VK_RA4M2/ra/ra_sci.o
- *fill*         0x20002207        0x1 
+                0x20002224        0x3 build-VK_RA4M2/ra/ra_sci.o
+ *fill*         0x20002227        0x1 
  .bss.ra_sci_init_flag
-                0x20002208        0xc build-VK_RA4M2/ra/ra_sci.o
+                0x20002228        0xc build-VK_RA4M2/ra/ra_sci.o
  .bss.sci_spi_rx_dtc
-                0x20002214      0x168 build-VK_RA4M2/ra/ra_sci_spi.o
+                0x20002234      0x168 build-VK_RA4M2/ra/ra_sci_spi.o
  .bss.sci_spi_tx_dtc
-                0x2000237c      0x168 build-VK_RA4M2/ra/ra_sci_spi.o
+                0x2000239c      0x168 build-VK_RA4M2/ra/ra_sci_spi.o
  .bss.sci_spi_xfer
-                0x200024e4       0x78 build-VK_RA4M2/ra/ra_sci_spi.o
+                0x20002504       0x78 build-VK_RA4M2/ra/ra_sci_spi.o
  .bss.sci_spi_active
-                0x2000255c        0xa build-VK_RA4M2/ra/ra_sci_spi.o
- *fill*         0x20002566        0x2 
+                0x2000257c        0xa build-VK_RA4M2/ra/ra_sci_spi.o
+ *fill*         0x20002586        0x2 
  .bss.ws2812_dtc
-                0x20002568      0x168 build-VK_RA4M2/ra/ra_sci_ws2812.o
+                0x20002588      0x168 build-VK_RA4M2/ra/ra_sci_ws2812.o
  .bss.ws2812_tx_active
-                0x200026d0        0xa build-VK_RA4M2/ra/ra_sci_ws2812.o
- *fill*         0x200026da        0x2 
+                0x200026f0        0xa build-VK_RA4M2/ra/ra_sci_ws2812.o
+ *fill*         0x200026fa        0x2 
  .bss.ws2812_baudrate
-                0x200026dc       0x28 build-VK_RA4M2/ra/ra_sci_ws2812.o
+                0x200026fc       0x28 build-VK_RA4M2/ra/ra_sci_ws2812.o
  .bss.ws2812_active
-                0x20002704        0xa build-VK_RA4M2/ra/ra_sci_ws2812.o
+                0x20002724        0xa build-VK_RA4M2/ra/ra_sci_ws2812.o
  .bss.agt_reserve_error
-                0x2000270e        0x6 build-VK_RA4M2/ra/ra_timer.o
+                0x2000272e        0x6 build-VK_RA4M2/ra/ra_timer.o
  .bss.agt_reserved
-                0x20002714        0x6 build-VK_RA4M2/ra/ra_timer.o
- *fill*         0x2000271a        0x2 
+                0x20002734        0x6 build-VK_RA4M2/ra/ra_timer.o
+ *fill*         0x2000273a        0x2 
  .bss.ra_agt_timer_state
-                0x2000271c      0x1b0 build-VK_RA4M2/ra/ra_timer.o
+                0x2000273c      0x1b0 build-VK_RA4M2/ra/ra_timer.o
  .bss.ra_gpt_div
-                0x200028cc       0x10 build-VK_RA4M2/ra/ra_gpt.o
+                0x200028ec       0x10 build-VK_RA4M2/ra/ra_gpt.o
  .bss.ra_gpt_freq
-                0x200028dc       0x20 build-VK_RA4M2/ra/ra_gpt.o
+                0x200028fc       0x20 build-VK_RA4M2/ra/ra_gpt.o
  .bss.enc_irq_lut
-                0x200028fc      0x1c0 build-VK_RA4M2/ra/ra_encoder.o
+                0x2000291c      0x1c0 build-VK_RA4M2/ra/ra_encoder.o
  .bss.ra_dmac_reserved
-                0x20002abc        0x8 build-VK_RA4M2/ra/ra_utils.o
+                0x20002adc        0x8 build-VK_RA4M2/ra/ra_utils.o
  .bss.sci_i2c_context
-                0x20002ac4      0x1b8 build-VK_RA4M2/ra/ra_sci_i2c.o
+                0x20002ae4      0x1b8 build-VK_RA4M2/ra/ra_sci_i2c.o
  .bss.s_centered
-                0x20002c7c      0x200 build-VK_RA4M2/ra/ra_storm_adc.o
+                0x20002c9c      0x200 build-VK_RA4M2/ra/ra_storm_adc.o
  .bss.s_raw_ring
-                0x20002e7c      0x200 build-VK_RA4M2/ra/ra_storm_adc.o
+                0x20002e9c      0x200 build-VK_RA4M2/ra/ra_storm_adc.o
  .bss.s_storm_status
-                0x2000307c       0x20 build-VK_RA4M2/ra/ra_storm_adc.o
+                0x2000309c       0x20 build-VK_RA4M2/ra/ra_storm_adc.o
  .bss.s_storm_adc
-                0x2000309c       0x90 build-VK_RA4M2/ra/ra_storm_adc.o
+                0x200030bc       0x90 build-VK_RA4M2/ra/ra_storm_adc.o
  .bss.g_ctsu_tscap_ioport_ctrl
-                0x2000312c        0x8 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x2000314c        0x8 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_diag_reg
-                0x20003134        0xe build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
- *fill*         0x20003142        0x2 
+                0x20003154        0xe build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+ *fill*         0x20003162        0x2 
  .bss.g_ctsu_diag_info
-                0x20003144       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x20003164       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_correction_info
-                0x20003174       0x1c build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x20003194       0x1c build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_self_data
-                0x20003190       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x200031b0       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_self_corr
-                0x200031c0       0x18 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x200031e0       0x18 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_self_raw
-                0x200031d8       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x200031f8       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_self_element_index
-                0x20003208        0x2 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x20003228        0x2 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_ctsuwr
-                0x2000320a       0x48 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
- *fill*         0x20003252        0x2 
+                0x2000322a       0x48 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+ *fill*         0x20003272        0x2 
  .bss.g_ctsu_tuning_diff
-                0x20003254       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x20003274       0x30 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_element_complete_flag
-                0x20003284        0xc build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+                0x200032a4        0xc build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
  .bss.g_ctsu_element_index
-                0x20003290        0x2 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
- *fill*         0x20003292        0x2 
+                0x200032b0        0x2 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_ctsu/r_ctsu.o
+ *fill*         0x200032b2        0x2 
  .bss.g_cap_config_generation
-                0x20003294        0x4 build-VK_RA4M2/ra/ra_ctsu.o
+                0x200032b4        0x4 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_cap_meter_mode
-                0x20003298        0x1 build-VK_RA4M2/ra/ra_ctsu.o
- *fill*         0x20003299        0x1 
+                0x200032b8        0x1 build-VK_RA4M2/ra/ra_ctsu.o
+ *fill*         0x200032b9        0x1 
  .bss.g_cap_elements
-                0x2000329a       0xa0 build-VK_RA4M2/ra/ra_ctsu.o
- *fill*         0x2000333a        0x2 
+                0x200032ba       0xa0 build-VK_RA4M2/ra/ra_ctsu.o
+ *fill*         0x2000335a        0x2 
  .bss.g_last_counts
-                0x2000333c      0x140 build-VK_RA4M2/ra/ra_ctsu.o
+                0x2000335c      0x140 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_last_data
-                0x2000347c       0x28 build-VK_RA4M2/ra/ra_ctsu.o
+                0x2000349c       0x28 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_cache_valid
-                0x200034a4        0x1 build-VK_RA4M2/ra/ra_ctsu.o
+                0x200034c4        0x1 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_scan_in_progress
-                0x200034a5        0x1 build-VK_RA4M2/ra/ra_ctsu.o
- *fill*         0x200034a6        0x2 
+                0x200034c5        0x1 build-VK_RA4M2/ra/ra_ctsu.o
+ *fill*         0x200034c6        0x2 
  .bss.g_num_active_channels
-                0x200034a8        0x4 build-VK_RA4M2/ra/ra_ctsu.o
+                0x200034c8        0x4 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_active_thresholds
-                0x200034ac       0x28 build-VK_RA4M2/ra/ra_ctsu.o
+                0x200034cc       0x28 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_active_ts_channels
-                0x200034d4       0x14 build-VK_RA4M2/ra/ra_ctsu.o
- .bss.g_ready   0x200034e8        0x1 build-VK_RA4M2/ra/ra_ctsu.o
- *fill*         0x200034e9        0x3 
+                0x200034f4       0x14 build-VK_RA4M2/ra/ra_ctsu.o
+ .bss.g_ready   0x20003508        0x1 build-VK_RA4M2/ra/ra_ctsu.o
+ *fill*         0x20003509        0x3 
  .bss.g_last_fsp_err
-                0x200034ec        0x4 build-VK_RA4M2/ra/ra_ctsu.o
+                0x2000350c        0x4 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_last_event
-                0x200034f0        0x1 build-VK_RA4M2/ra/ra_ctsu.o
+                0x20003510        0x1 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_scan_done
-                0x200034f1        0x1 build-VK_RA4M2/ra/ra_ctsu.o
+                0x20003511        0x1 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_elements
-                0x200034f2       0x78 build-VK_RA4M2/ra/ra_ctsu.o
- *fill*         0x2000356a        0x2 
+                0x20003512       0x78 build-VK_RA4M2/ra/ra_ctsu.o
+ *fill*         0x2000358a        0x2 
  .bss.g_ctsu_cfg
-                0x2000356c       0x40 build-VK_RA4M2/ra/ra_ctsu.o
+                0x2000358c       0x40 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_ctsu_ctrl
-                0x200035ac       0x80 build-VK_RA4M2/ra/ra_ctsu.o
+                0x200035cc       0x80 build-VK_RA4M2/ra/ra_ctsu.o
  .bss.g_private_id_counter
-                0x2000362c        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce.o
-                0x2000362c                g_private_id_counter
- .bss.S_RAM     0x20003630       0x80 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce.o
-                0x20003630                S_RAM
+                0x2000364c        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce.o
+                0x2000364c                g_private_id_counter
+ .bss.S_RAM     0x20003650       0x80 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce.o
+                0x20003650                S_RAM
  .bss.gs_lifecycle
-                0x200036b0        0x1 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce.o
- *fill*         0x200036b1        0x3 
+                0x200036d0        0x1 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce.o
+ *fill*         0x200036d1        0x3 
  .bss.g_ecdh256_private_id
-                0x200036b4        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_ecc.o
-                0x200036b4                g_ecdh256_private_id
+                0x200036d4        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_ecc.o
+                0x200036d4                g_ecdh256_private_id
  .bss.g_sha256hmacver_private_id
-                0x200036b8        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_sha.o
-                0x200036b8                g_sha256hmacver_private_id
+                0x200036d8        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_sha.o
+                0x200036d8                g_sha256hmacver_private_id
  .bss.g_sha256hmacgen_private_id
-                0x200036bc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_sha.o
-                0x200036bc                g_sha256hmacgen_private_id
+                0x200036dc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_sha.o
+                0x200036dc                g_sha256hmacgen_private_id
  .bss.g_sha256_private_id
-                0x200036c0        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_sha.o
-                0x200036c0                g_sha256_private_id
+                0x200036e0        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_sha.o
+                0x200036e0                g_sha256_private_id
  .bss.g_aes256ccmdec_private_id
-                0x200036c4        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036c4                g_aes256ccmdec_private_id
- .bss.g_aes256ccmenc_private_id
-                0x200036c8        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036c8                g_aes256ccmenc_private_id
- .bss.g_aes128ccmdec_private_id
-                0x200036cc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036cc                g_aes128ccmdec_private_id
- .bss.g_aes128ccmenc_private_id
-                0x200036d0        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036d0                g_aes128ccmenc_private_id
- .bss.g_aes256gcmdec_private_id
-                0x200036d4        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036d4                g_aes256gcmdec_private_id
- .bss.g_aes256gcmenc_private_id
-                0x200036d8        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036d8                g_aes256gcmenc_private_id
- .bss.g_aes128gcmdec_private_id
-                0x200036dc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036dc                g_aes128gcmdec_private_id
- .bss.g_aes128gcmenc_private_id
-                0x200036e0        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036e0                g_aes128gcmenc_private_id
- .bss.g_aes256cmacver_private_id
                 0x200036e4        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036e4                g_aes256cmacver_private_id
- .bss.g_aes256cmacgen_private_id
+                0x200036e4                g_aes256ccmdec_private_id
+ .bss.g_aes256ccmenc_private_id
                 0x200036e8        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036e8                g_aes256cmacgen_private_id
- .bss.g_aes128cmacver_private_id
+                0x200036e8                g_aes256ccmenc_private_id
+ .bss.g_aes128ccmdec_private_id
                 0x200036ec        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036ec                g_aes128cmacver_private_id
- .bss.g_aes128cmacgen_private_id
+                0x200036ec                g_aes128ccmdec_private_id
+ .bss.g_aes128ccmenc_private_id
                 0x200036f0        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036f0                g_aes128cmacgen_private_id
- .bss.g_aes256cbcdec_private_id
+                0x200036f0                g_aes128ccmenc_private_id
+ .bss.g_aes256gcmdec_private_id
                 0x200036f4        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036f4                g_aes256cbcdec_private_id
- .bss.g_aes256cbcenc_private_id
+                0x200036f4                g_aes256gcmdec_private_id
+ .bss.g_aes256gcmenc_private_id
                 0x200036f8        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036f8                g_aes256cbcenc_private_id
- .bss.g_aes128cbcdec_private_id
+                0x200036f8                g_aes256gcmenc_private_id
+ .bss.g_aes128gcmdec_private_id
                 0x200036fc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x200036fc                g_aes128cbcdec_private_id
- .bss.g_aes128cbcenc_private_id
+                0x200036fc                g_aes128gcmdec_private_id
+ .bss.g_aes128gcmenc_private_id
                 0x20003700        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x20003700                g_aes128cbcenc_private_id
- .bss.g_aes256ecbdec_private_id
+                0x20003700                g_aes128gcmenc_private_id
+ .bss.g_aes256cmacver_private_id
                 0x20003704        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x20003704                g_aes256ecbdec_private_id
- .bss.g_aes256ecbenc_private_id
+                0x20003704                g_aes256cmacver_private_id
+ .bss.g_aes256cmacgen_private_id
                 0x20003708        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x20003708                g_aes256ecbenc_private_id
- .bss.g_aes128ecbdec_private_id
+                0x20003708                g_aes256cmacgen_private_id
+ .bss.g_aes128cmacver_private_id
                 0x2000370c        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x2000370c                g_aes128ecbdec_private_id
- .bss.g_aes128ecbenc_private_id
+                0x2000370c                g_aes128cmacver_private_id
+ .bss.g_aes128cmacgen_private_id
                 0x20003710        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
-                0x20003710                g_aes128ecbenc_private_id
+                0x20003710                g_aes128cmacgen_private_id
+ .bss.g_aes256cbcdec_private_id
+                0x20003714        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x20003714                g_aes256cbcdec_private_id
+ .bss.g_aes256cbcenc_private_id
+                0x20003718        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x20003718                g_aes256cbcenc_private_id
+ .bss.g_aes128cbcdec_private_id
+                0x2000371c        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x2000371c                g_aes128cbcdec_private_id
+ .bss.g_aes128cbcenc_private_id
+                0x20003720        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x20003720                g_aes128cbcenc_private_id
+ .bss.g_aes256ecbdec_private_id
+                0x20003724        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x20003724                g_aes256ecbdec_private_id
+ .bss.g_aes256ecbenc_private_id
+                0x20003728        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x20003728                g_aes256ecbenc_private_id
+ .bss.g_aes128ecbdec_private_id
+                0x2000372c        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x2000372c                g_aes128ecbdec_private_id
+ .bss.g_aes128ecbenc_private_id
+                0x20003730        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/r_sce_protected/crypto_procedures_protected/src/sce9//public/r_sce_aes.o
+                0x20003730                g_aes128ecbenc_private_id
  .bss._cdcd_epbuf
-                0x20003714       0x80 build-VK_RA4M2/lib/tinyusb/src/class/cdc/cdc_device.o
+                0x20003734       0x80 build-VK_RA4M2/lib/tinyusb/src/class/cdc/cdc_device.o
  .bss._cdcd_itf
-                0x20003794      0x228 build-VK_RA4M2/lib/tinyusb/src/class/cdc/cdc_device.o
- .bss._usbd_q   0x200039bc        0x4 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
+                0x200037b4      0x228 build-VK_RA4M2/lib/tinyusb/src/class/cdc/cdc_device.o
+ .bss._usbd_q   0x200039dc        0x4 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
  .bss._usbd_qdef_buf
-                0x200039c0       0xc0 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
-                0x200039c0                _usbd_qdef_buf
+                0x200039e0       0xc0 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
+                0x200039e0                _usbd_qdef_buf
  .bss._app_driver_count
-                0x20003a80        0x1 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
- *fill*         0x20003a81        0x3 
+                0x20003aa0        0x1 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
+ *fill*         0x20003aa1        0x3 
  .bss._app_driver
-                0x20003a84        0x4 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
+                0x20003aa4        0x4 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
  .bss._usbd_queued_setup
-                0x20003a88        0x1 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
+                0x20003aa8        0x1 build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
  .bss._usbd_dev
-                0x20003a89       0x3c build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
- *fill*         0x20003ac5        0x3 
+                0x20003aa9       0x3c build-VK_RA4M2/lib/tinyusb/src/device/usbd.o
+ *fill*         0x20003ae5        0x3 
  .bss._ctrl_epbuf
-                0x20003ac8       0x40 build-VK_RA4M2/lib/tinyusb/src/device/usbd_control.o
+                0x20003ae8       0x40 build-VK_RA4M2/lib/tinyusb/src/device/usbd_control.o
  .bss._ctrl_xfer
-                0x20003b08       0x14 build-VK_RA4M2/lib/tinyusb/src/device/usbd_control.o
- .bss._dcd      0x20003b1c       0x9c build-VK_RA4M2/lib/tinyusb/src/portable/renesas/rusb2/dcd_rusb2.o
+                0x20003b28       0x14 build-VK_RA4M2/lib/tinyusb/src/device/usbd_control.o
+ .bss._dcd      0x20003b3c       0x9c build-VK_RA4M2/lib/tinyusb/src/portable/renesas/rusb2/dcd_rusb2.o
  .bss._tusb_rhport_role
-                0x20003bb8        0x2 build-VK_RA4M2/lib/tinyusb/src/tusb.o
-                0x20003bb8                _tusb_rhport_role
- *fill*         0x20003bba        0x2 
+                0x20003bd8        0x2 build-VK_RA4M2/lib/tinyusb/src/tusb.o
+                0x20003bd8                _tusb_rhport_role
+ *fill*         0x20003bda        0x2 
  .bss.pyb_hard_fault_debug
-                0x20003bbc        0x4 build-VK_RA4M2/ra_it.o
-                0x20003bbc                pyb_hard_fault_debug
+                0x20003bdc        0x4 build-VK_RA4M2/ra_it.o
+                0x20003bdc                pyb_hard_fault_debug
  .bss.initialized.0
-                0x20003bc0        0x1 build-VK_RA4M2/rng.o
+                0x20003be0        0x1 build-VK_RA4M2/rng.o
  .bss.stdin_ringbuf_array
-                0x20003bc1      0x200 build-VK_RA4M2/mphalport.o
- *fill*         0x20003dc1        0x3 
+                0x20003be1      0x200 build-VK_RA4M2/mphalport.o
+ *fill*         0x20003de1        0x3 
  .bss.pendsv_dispatch_table
-                0x20003dc4        0x4 build-VK_RA4M2/pendsv.o
-                0x20003dc4                pendsv_dispatch_table
+                0x20003de4        0x4 build-VK_RA4M2/pendsv.o
+                0x20003de4                pendsv_dispatch_table
  .bss.pendsv_dispatch_active
-                0x20003dc8        0x4 build-VK_RA4M2/pendsv.o
-                0x20003dc8                pendsv_dispatch_active
+                0x20003de8        0x4 build-VK_RA4M2/pendsv.o
+                0x20003de8                pendsv_dispatch_active
  .bss.systick_dispatch_table
-                0x20003dcc        0x8 build-VK_RA4M2/systick.o
-                0x20003dcc                systick_dispatch_table
- .bss.uwTick    0x20003dd4        0x4 build-VK_RA4M2/systick.o
-                0x20003dd4                uwTick
+                0x20003dec        0x8 build-VK_RA4M2/systick.o
+                0x20003dec                systick_dispatch_table
+ .bss.uwTick    0x20003df4        0x4 build-VK_RA4M2/systick.o
+                0x20003df4                uwTick
  .bss.machine_i2c_async_obj
-                0x20003dd8      0x288 build-VK_RA4M2/machine_i2c.o
+                0x20003df8      0x288 build-VK_RA4M2/machine_i2c.o
  .bss.encoder_pool
-                0x20004060      0x3a0 build-VK_RA4M2/machine_encoder.o
+                0x20004080      0x3a0 build-VK_RA4M2/machine_encoder.o
  .bss.rtc_initialized
-                0x20004400        0x1 build-VK_RA4M2/machine_rtc.o
+                0x20004420        0x1 build-VK_RA4M2/machine_rtc.o
  .bss.rtc_clock_busy
-                0x20004401        0x1 build-VK_RA4M2/machine_rtc.o
- *fill*         0x20004402        0x2 
+                0x20004421        0x1 build-VK_RA4M2/machine_rtc.o
+ *fill*         0x20004422        0x2 
  .bss.rtc_wakeup_param
-                0x20004404        0x4 build-VK_RA4M2/machine_rtc.o
+                0x20004424        0x4 build-VK_RA4M2/machine_rtc.o
  .bss.rtc_need_init_finalise
-                0x20004408        0x1 build-VK_RA4M2/machine_rtc.o
- *fill*         0x20004409        0x3 
+                0x20004428        0x1 build-VK_RA4M2/machine_rtc.o
+ *fill*         0x20004429        0x3 
  .bss.rtc_startup_tick
-                0x2000440c        0x4 build-VK_RA4M2/machine_rtc.o
- .bss.rtc_info  0x20004410        0x4 build-VK_RA4M2/machine_rtc.o
+                0x2000442c        0x4 build-VK_RA4M2/machine_rtc.o
+ .bss.rtc_info  0x20004430        0x4 build-VK_RA4M2/machine_rtc.o
  .bss.extint_irq_no
-                0x20004414       0x44 build-VK_RA4M2/extint.o
-                0x20004414                extint_irq_no
+                0x20004434       0x44 build-VK_RA4M2/extint.o
+                0x20004434                extint_irq_no
  .bss.pyb_extint_callback_arg
-                0x20004458       0x44 build-VK_RA4M2/extint.o
-                0x20004458                pyb_extint_callback_arg
+                0x20004478       0x44 build-VK_RA4M2/extint.o
+                0x20004478                pyb_extint_callback_arg
  .bss.pyb_extint_fast_entry
-                0x2000449c       0x44 build-VK_RA4M2/extint.o
+                0x200044bc       0x44 build-VK_RA4M2/extint.o
  .bss.pyb_extint_fast_irq
-                0x200044e0       0x11 build-VK_RA4M2/extint.o
+                0x20004500       0x11 build-VK_RA4M2/extint.o
  .bss.pyb_extint_hard_irq
-                0x200044f1       0x11 build-VK_RA4M2/extint.o
- *fill*         0x20004502        0x2 
+                0x20004511       0x11 build-VK_RA4M2/extint.o
+ *fill*         0x20004522        0x2 
  .bss.flash_tick_counter_last_write
-                0x20004504        0x4 build-VK_RA4M2/flashbdev.o
+                0x20004524        0x4 build-VK_RA4M2/flashbdev.o
  .bss.flash_cache_sector_size
-                0x20004508        0x4 build-VK_RA4M2/flashbdev.o
+                0x20004528        0x4 build-VK_RA4M2/flashbdev.o
  .bss.flash_cache_sector_start
-                0x2000450c        0x4 build-VK_RA4M2/flashbdev.o
+                0x2000452c        0x4 build-VK_RA4M2/flashbdev.o
  .bss.flash_cache_sector_id
-                0x20004510        0x4 build-VK_RA4M2/flashbdev.o
+                0x20004530        0x4 build-VK_RA4M2/flashbdev.o
  .bss.flash_flags
-                0x20004514        0x1 build-VK_RA4M2/flashbdev.o
- *fill*         0x20004515        0xb 
+                0x20004534        0x1 build-VK_RA4M2/flashbdev.o
+ *fill*         0x20004535        0xb 
  .bss.flash_cache_mem
-                0x20004520     0x8000 build-VK_RA4M2/flashbdev.o
+                0x20004540     0x8000 build-VK_RA4M2/flashbdev.o
  .bss.storage_is_initialised
-                0x2000c520        0x1 build-VK_RA4M2/storage.o
- *fill*         0x2000c521        0x3 
+                0x2000c540        0x1 build-VK_RA4M2/storage.o
+ *fill*         0x2000c541        0x3 
  .bss.g_ioport_ctrl
-                0x2000c524        0x8 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/common_data.o
-                0x2000c524                g_ioport_ctrl
- .bss.sce_ctrl  0x2000c52c        0x4 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/common_data.o
-                0x2000c52c                sce_ctrl
+                0x2000c544        0x8 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/common_data.o
+                0x2000c544                g_ioport_ctrl
+ .bss.sce_ctrl  0x2000c54c        0x4 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/common_data.o
+                0x2000c54c                sce_ctrl
  .bss.g_flash0_ctrl
-                0x2000c530       0x44 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/hal_data.o
-                0x2000c530                g_flash0_ctrl
+                0x2000c550       0x44 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/hal_data.o
+                0x2000c550                g_flash0_ctrl
  .bss.g_critical_sectioin_count
-                0x2000c574        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/board.o
-                0x2000c574                g_critical_sectioin_count
- *fill*         0x2000c575        0x3 
+                0x2000c594        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/board.o
+                0x2000c594                g_critical_sectioin_count
+ *fill*         0x2000c595        0x3 
  .bss.BoardMcuWokeUpBy
-                0x2000c578        0x4 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/board.o
-                0x2000c578                BoardMcuWokeUpBy
+                0x2000c598        0x4 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/board.o
+                0x2000c598                BoardMcuWokeUpBy
  .bss.s_spi_xfer_busy
-                0x2000c57c        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
+                0x2000c59c        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
  .bss.sx126x_in_wait_busy
-                0x2000c57d        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
-                0x2000c57d                sx126x_in_wait_busy
- *fill*         0x2000c57e        0x2 
- .bss.s_state   0x2000c580       0x24 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
+                0x2000c59d        0x1 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
+                0x2000c59d                sx126x_in_wait_busy
+ *fill*         0x2000c59e        0x2 
+ .bss.s_state   0x2000c5a0       0x24 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
  .bss.lw_g_timer1_ctrl
-                0x2000c5a4       0x1c build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_hal_data.o
-                0x2000c5a4                lw_g_timer1_ctrl
+                0x2000c5c4       0x1c build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_hal_data.o
+                0x2000c5c4                lw_g_timer1_ctrl
  .bss.lw_g_timer0_ctrl
-                0x2000c5c0       0x1c build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_hal_data.o
-                0x2000c5c0                lw_g_timer0_ctrl
- *fill*         0x2000c5dc        0x4 
+                0x2000c5e0       0x1c build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_hal_data.o
+                0x2000c5e0                lw_g_timer0_ctrl
+ *fill*         0x2000c5fc        0x4 
  .bss.RpMcuTimerMng
-                0x2000c5e0       0x20 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+                0x2000c600       0x20 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
  .bss.secondsTime
-                0x2000c600        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+                0x2000c620        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
  .bss.gp_timer1_cfg
-                0x2000c604        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
-                0x2000c604                gp_timer1_cfg
+                0x2000c624        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+                0x2000c624                gp_timer1_cfg
  .bss.gp_timer0_cfg
-                0x2000c608        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
-                0x2000c608                gp_timer0_cfg
+                0x2000c628        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+                0x2000c628                gp_timer0_cfg
  .bss.gp_timer1_ctrl
-                0x2000c60c        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
-                0x2000c60c                gp_timer1_ctrl
+                0x2000c62c        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+                0x2000c62c                gp_timer1_ctrl
  .bss.gp_timer0_ctrl
-                0x2000c610        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
-                0x2000c610                gp_timer0_ctrl
+                0x2000c630        0x4 build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+                0x2000c630                gp_timer0_ctrl
  .bss.scratch.0
-                0x2000c614      0x5dc build-VK_RA4M2/lorawan/system/flash/nvm_board.o
- .bss.packed.1  0x2000cbf0      0x5dc build-VK_RA4M2/lorawan/system/flash/nvm_board.o
- .bss.s_nvm     0x2000d1cc      0x7e0 build-VK_RA4M2/lorawan/system/flash/nvm_board.o
+                0x2000c634      0x5dc build-VK_RA4M2/lorawan/system/flash/nvm_board.o
+ .bss.packed.1  0x2000cc10      0x5dc build-VK_RA4M2/lorawan/system/flash/nvm_board.o
+ .bss.s_nvm     0x2000d1ec      0x7e0 build-VK_RA4M2/lorawan/system/flash/nvm_board.o
  .bss.pad_buf.0
-                0x2000d9ac      0x5e0 build-VK_RA4M2/lorawan/system/flash/dflash_lwnvm.o
- .bss.s_df      0x2000df8c       0x24 build-VK_RA4M2/lorawan/system/flash/dflash_lwnvm.o
- .bss.s_tx_buf  0x2000dfb0      0x100 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000d9cc      0x5e0 build-VK_RA4M2/lorawan/system/flash/dflash_lwnvm.o
+ .bss.s_df      0x2000dfac       0x24 build-VK_RA4M2/lorawan/system/flash/dflash_lwnvm.o
+ .bss.s_tx_buf  0x2000dfd0      0x100 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_nvm_blob
-                0x2000e0b0      0x800 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e0d0      0x800 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_event_drop_count
-                0x2000e8b0        0x4 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d0        0x4 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_pump_initialized
-                0x2000e8b4        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d4        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_pump_scheduled
-                0x2000e8b5        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d5        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_process_pending
-                0x2000e8b6        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d6        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_process_running
-                0x2000e8b7        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d7        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_lorawan_last_rx_stats_valid
-                0x2000e8b8        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
-                0x2000e8b8                s_lorawan_last_rx_stats_valid
+                0x2000e8d8        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d8                s_lorawan_last_rx_stats_valid
  .bss.s_lorawan_last_rx_snr_db
-                0x2000e8b9        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
-                0x2000e8b9                s_lorawan_last_rx_snr_db
+                0x2000e8d9        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8d9                s_lorawan_last_rx_snr_db
  .bss.s_lorawan_last_rx_rssi_dbm
-                0x2000e8ba        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
-                0x2000e8ba                s_lorawan_last_rx_rssi_dbm
+                0x2000e8da        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8da                s_lorawan_last_rx_rssi_dbm
  .bss.s_dwt_available
-                0x2000e8bb        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
-                0x2000e8bb                s_dwt_available
+                0x2000e8db        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8db                s_dwt_available
  .bss.lorawan_mac_singleton
-                0x2000e8bc      0x13c build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000e8dc      0x13c build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_restored
-                0x2000e9f8        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+                0x2000ea18        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
  .bss.s_nvm_dirty
-                0x2000e9f9        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
- *fill*         0x2000e9fa        0x6 
+                0x2000ea19        0x1 build-VK_RA4M2/lorawan/mod_lorawan.o
+ *fill*         0x2000ea1a        0x6 
  .bss.RxDoneParams
-                0x2000ea00       0x18 build-VK_RA4M2/lorawan/mac/LoRaMac.o
-                0x2000ea00                RxDoneParams
+                0x2000ea20       0x18 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+                0x2000ea20                RxDoneParams
  .bss.TxDoneParams
-                0x2000ea18        0x8 build-VK_RA4M2/lorawan/mac/LoRaMac.o
-                0x2000ea18                TxDoneParams
+                0x2000ea38        0x8 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+                0x2000ea38                TxDoneParams
  .bss.LoRaMacTimerEvents
-                0x2000ea20        0x4 build-VK_RA4M2/lorawan/mac/LoRaMac.o
-                0x2000ea20                LoRaMacTimerEvents
+                0x2000ea40        0x4 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+                0x2000ea40                LoRaMacTimerEvents
  .bss.LoRaMacRadioEvents
-                0x2000ea24        0x4 build-VK_RA4M2/lorawan/mac/LoRaMac.o
-                0x2000ea24                LoRaMacRadioEvents
- .bss.Contexts  0x2000ea28       0x38 build-VK_RA4M2/lorawan/mac/LoRaMac.o
-                0x2000ea28                Contexts
+                0x2000ea44        0x4 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+                0x2000ea44                LoRaMacRadioEvents
+ .bss.Contexts  0x2000ea48       0x38 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+                0x2000ea48                Contexts
  .bss.NvmMacCtx
-                0x2000ea60      0x188 build-VK_RA4M2/lorawan/mac/LoRaMac.o
- .bss.MacCtx    0x2000ebe8      0x3b0 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+                0x2000ea80      0x188 build-VK_RA4M2/lorawan/mac/LoRaMac.o
+ .bss.MacCtx    0x2000ec08      0x3b0 build-VK_RA4M2/lorawan/mac/LoRaMac.o
  .bss.multicastSlotRxConfig.0
-                0x2000ef98       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000efb8       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
  .bss.pingSlotRxConfig.1
-                0x2000efac       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000efcc       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
  .bss.BeaconTimeoutContinuousCnt
-                0x2000efc0        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
-                0x2000efc0                BeaconTimeoutContinuousCnt
+                0x2000efe0        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000efe0                BeaconTimeoutContinuousCnt
  .bss.SysTimeErrorTimeMs
-                0x2000efc4        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
-                0x2000efc4                SysTimeErrorTimeMs
+                0x2000efe4        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000efe4                SysTimeErrorTimeMs
  .bss.SysTimeDeltaTimePrev
-                0x2000efc8        0x8 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
-                0x2000efc8                SysTimeDeltaTimePrev
- .bss.Ctx       0x2000efd0      0x120 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
- .bss.NvmCtx    0x2000f0f0       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000efe8        0x8 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000efe8                SysTimeDeltaTimePrev
+ .bss.Ctx       0x2000eff0      0x120 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+ .bss.NvmCtx    0x2000f110       0x14 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
  .bss.LoRaMacClassBEvents
-                0x2000f104        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
-                0x2000f104                LoRaMacClassBEvents
- .bss.NvmCtx    0x2000f108       0x84 build-VK_RA4M2/lorawan/mac/LoRaMacCommands.o
+                0x2000f124        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+                0x2000f124                LoRaMacClassBEvents
+ .bss.NvmCtx    0x2000f128       0x84 build-VK_RA4M2/lorawan/mac/LoRaMacCommands.o
  .bss.CommandsNvmCtxChanged
-                0x2000f18c        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacCommands.o
+                0x2000f1ac        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacCommands.o
  .bss.ConfirmQueueCtx
-                0x2000f190       0x10 build-VK_RA4M2/lorawan/mac/LoRaMacConfirmQueue.o
+                0x2000f1b0       0x10 build-VK_RA4M2/lorawan/mac/LoRaMacConfirmQueue.o
  .bss.ConfirmQueueNvmCtx
-                0x2000f1a0       0x16 build-VK_RA4M2/lorawan/mac/LoRaMacConfirmQueue.o
- *fill*         0x2000f1b6        0x2 
+                0x2000f1c0       0x16 build-VK_RA4M2/lorawan/mac/LoRaMacConfirmQueue.o
+ *fill*         0x2000f1d6        0x2 
  .bss.NvmCryptoCtx
-                0x2000f1b8       0x28 build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
+                0x2000f1d8       0x28 build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
  .bss.CryptoCtx
-                0x2000f1e0        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
- *fill*         0x2000f1e4        0x4 
- .bss.NvmCtx    0x2000f1e8      0x188 build-VK_RA4M2/lorawan/mac/region/RegionEU868.o
+                0x2000f200        0x4 build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
+ *fill*         0x2000f204        0x4 
+ .bss.NvmCtx    0x2000f208      0x188 build-VK_RA4M2/lorawan/mac/region/RegionEU868.o
  .bss.RxTimeoutTimer
-                0x2000f370       0x14 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f370                RxTimeoutTimer
+                0x2000f390       0x14 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f390                RxTimeoutTimer
  .bss.TxTimeoutTimer
-                0x2000f384       0x14 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f384                TxTimeoutTimer
- .bss.SX126x    0x2000f398      0x120 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f398                SX126x
+                0x2000f3a4       0x14 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f3a4                TxTimeoutTimer
+ .bss.SX126x    0x2000f3b8      0x120 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f3b8                SX126x
  .bss.RadioEvents
-                0x2000f4b8        0x4 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f4d8        0x4 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
  .bss.RadioPublicNetwork
-                0x2000f4bc        0x2 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f4dc        0x2 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
  .bss.RpRxErrFlg
-                0x2000f4be        0x2 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f4be                RpRxErrFlg
+                0x2000f4de        0x2 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f4de                RpRxErrFlg
  .bss.PibValues
-                0x2000f4c0       0x10 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f4c0                PibValues
- .bss.IrqFired  0x2000f4d0        0x1 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f4d0                IrqFired
+                0x2000f4e0       0x10 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f4e0                PibValues
+ .bss.IrqFired  0x2000f4f0        0x1 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f4f0                IrqFired
  .bss.RadioRxPayload
-                0x2000f4d1       0xff build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f4d1                RadioRxPayload
+                0x2000f4f1       0xff build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f4f1                RadioRxPayload
  .bss.RadioPktStatus
-                0x2000f5d0       0x1c build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f5d0                RadioPktStatus
+                0x2000f5f0       0x1c build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f5f0                RadioPktStatus
  .bss.RxContinuous
-                0x2000f5ec        0x1 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f5ec                RxContinuous
- *fill*         0x2000f5ed        0x3 
+                0x2000f60c        0x1 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f60c                RxContinuous
+ *fill*         0x2000f60d        0x3 
  .bss.RxTimeout
-                0x2000f5f0        0x4 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f5f0                RxTimeout
+                0x2000f610        0x4 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f610                RxTimeout
  .bss.TxTimeout
-                0x2000f5f4        0x4 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
-                0x2000f5f4                TxTimeout
+                0x2000f614        0x4 build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+                0x2000f614                TxTimeout
  .bss.ImageCalibrated
-                0x2000f5f8        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
- *fill*         0x2000f5f9        0x3 
+                0x2000f618        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+ *fill*         0x2000f619        0x3 
  .bss.CurrentFrequency
-                0x2000f5fc        0x4 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
-                0x2000f5fc                CurrentFrequency
+                0x2000f61c        0x4 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+                0x2000f61c                CurrentFrequency
  .bss.FrequencyError
-                0x2000f600        0x4 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
-                0x2000f600                FrequencyError
+                0x2000f620        0x4 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+                0x2000f620                FrequencyError
  .bss.LoRaHeaderType
-                0x2000f604        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+                0x2000f624        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
  .bss.PacketType
-                0x2000f605        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
- *fill*         0x2000f606        0x2 
+                0x2000f625        0x1 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+ *fill*         0x2000f626        0x2 
  .bss.SeNvmCtxChanged
-                0x2000f608        0x4 build-VK_RA4M2/lorawan/peripherals/soft-se/soft-se.o
- .bss.SeNvmCtx  0x2000f60c      0x174 build-VK_RA4M2/lorawan/peripherals/soft-se/soft-se.o
+                0x2000f628        0x4 build-VK_RA4M2/lorawan/peripherals/soft-se/soft-se.o
+ .bss.SeNvmCtx  0x2000f62c      0x174 build-VK_RA4M2/lorawan/peripherals/soft-se/soft-se.o
  .bss.SysTimeDeltaTime
-                0x2000f780        0x8 build-VK_RA4M2/lorawan/system/systime.o
+                0x2000f7a0        0x8 build-VK_RA4M2/lorawan/system/systime.o
  .bss.TimerListHead
-                0x2000f788        0x4 build-VK_RA4M2/lorawan/system/timer.o
+                0x2000f7a8        0x4 build-VK_RA4M2/lorawan/system/timer.o
  .bss.HasLoopedThroughMain
-                0x2000f78c        0x1 build-VK_RA4M2/lorawan/system/timer.o
-                0x2000f78c                HasLoopedThroughMain
- *fill*         0x2000f78d        0x3 
+                0x2000f7ac        0x1 build-VK_RA4M2/lorawan/system/timer.o
+                0x2000f7ac                HasLoopedThroughMain
+ *fill*         0x2000f7ad        0x3 
  .bss.machine_audioadc_obj
-                0x2000f790       0x14 build-VK_RA4M2/machine_audioadc.o
+                0x2000f7b0       0x14 build-VK_RA4M2/machine_audioadc.o
  .bss.touchpad_last_sample_valid
-                0x2000f7a4        0x1 build-VK_RA4M2/machine_touchpad.o
- *fill*         0x2000f7a5        0x3 
+                0x2000f7c4        0x1 build-VK_RA4M2/machine_touchpad.o
+ *fill*         0x2000f7c5        0x3 
  .bss.touchpad_last_sample_ms
-                0x2000f7a8        0x4 build-VK_RA4M2/machine_touchpad.o
+                0x2000f7c8        0x4 build-VK_RA4M2/machine_touchpad.o
  .bss.touchpad_sample_rate_hz
-                0x2000f7ac        0x4 build-VK_RA4M2/machine_touchpad.o
+                0x2000f7cc        0x4 build-VK_RA4M2/machine_touchpad.o
  .bss.touchpad_sampler_timer_init
-                0x2000f7b0        0x1 build-VK_RA4M2/machine_touchpad.o
- *fill*         0x2000f7b1        0x3 
+                0x2000f7d0        0x1 build-VK_RA4M2/machine_touchpad.o
+ *fill*         0x2000f7d1        0x3 
  .bss.touchpad_sampler_timer
-                0x2000f7b4       0x20 build-VK_RA4M2/machine_touchpad.o
+                0x2000f7d4       0x20 build-VK_RA4M2/machine_touchpad.o
  .bss.touchpad_sampler_node
-                0x2000f7d4        0x8 build-VK_RA4M2/machine_touchpad.o
+                0x2000f7f4        0x8 build-VK_RA4M2/machine_touchpad.o
  .bss.SystemCoreClock
-                0x2000f7dc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
-                0x2000f7dc                SystemCoreClock
+                0x2000f7fc        0x4 build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+                0x2000f7fc                SystemCoreClock
  *(COMMON)
-                0x2000f7e0                        . = ALIGN (0x4)
-                0x2000f7e0                        __bss_end__ = .
-                0x2000f7e0                        _ebss = .
+                0x2000f800                        . = ALIGN (0x4)
+                0x2000f800                        __bss_end__ = .
+                0x2000f800                        _ebss = .
 
-.heap           0x2000f7e0     0xe820 load address 0x00060554
-                0x2000f7e0                        . = ALIGN (0x8)
-                0x2000f7e0                        __HeapBase = .
-                0x2000f7e0                        __end__ = .
-                0x2000f7e0                        end = __end__
+.heap           0x2000f800     0xe800 load address 0x0006056c
+                0x2000f800                        . = ALIGN (0x8)
+                0x2000f800                        __HeapBase = .
+                0x2000f800                        __end__ = .
+                0x2000f800                        end = __end__
  *(.heap*)
                 0x2001e000                        __HeapLimit = ((ORIGIN (RAM) + LENGTH (RAM)) - __StackSize)
                 0x2001e000                        . = __HeapLimit
- *fill*         0x2000f7e0     0xe820 
+ *fill*         0x2000f800     0xe800 
 
-.stack_dummy    0x2001e000     0x2000 load address 0x00060554
+.stack_dummy    0x2001e000     0x2000 load address 0x0006056c
                 0x2001e000                        . = ALIGN (0x8)
                 0x2001e000                        _sstack = .
                 0x2001e000                        __StackLimit = .
@@ -17583,7 +17583,7 @@ FLASH_OP        0x0005fa7c      0x1f0
                 0x20020000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
                 0x20000000                        _ram_start = ORIGIN (RAM)
                 0x20020000                        _ram_end = (ORIGIN (RAM) + LENGTH (RAM))
-                0x2000f7e0                        _heap_start = __HeapBase
+                0x2000f800                        _heap_start = __HeapBase
                 0x2001e000                        _heap_end = __HeapLimit
                 0x00070000                        _micropy_hw_internal_flash_storage_start = ORIGIN (FLASH_FS)
                 0x00080000                        _micropy_hw_internal_flash_storage_end = (ORIGIN (FLASH_FS) + LENGTH (FLASH_FS))
@@ -18017,7 +18017,7 @@ LOAD C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/ha
 OUTPUT(build-VK_RA4M2/firmware.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000   0x43f999
+.debug_info     0x00000000   0x43f9b1
  .debug_info    0x00000000      0xb45 build-VK_RA4M2/py/mpstate.o
  .debug_info    0x00000b45      0xc3f build-VK_RA4M2/py/nlr.o
  .debug_info    0x00001784      0xbe0 build-VK_RA4M2/py/nlrthumb.o
@@ -18280,67 +18280,67 @@ LOAD linker stubs
  .debug_info    0x003a670a     0x3188 build-VK_RA4M2/machine_timer.o
  .debug_info    0x003a9892      0xa56 build-VK_RA4M2/machine_bitstream.o
  .debug_info    0x003aa2e8     0x4bb4 build-VK_RA4M2/machine_dac.o
- .debug_info    0x003aee9c     0x6d4f build-VK_RA4M2/machine_i2c.o
- .debug_info    0x003b5beb     0x39fb build-VK_RA4M2/machine_spi.o
- .debug_info    0x003b95e6     0x46f2 build-VK_RA4M2/machine_ws2812.o
- .debug_info    0x003bdcd8     0x413f build-VK_RA4M2/machine_encoder.o
- .debug_info    0x003c1e17     0x3ce9 build-VK_RA4M2/machine_pin.o
- .debug_info    0x003c5b00     0x7a87 build-VK_RA4M2/machine_rtc.o
- .debug_info    0x003cd587     0x5ea6 build-VK_RA4M2/modaudiomixer.o
- .debug_info    0x003d342d     0x259c build-VK_RA4M2/modrenesas.o
- .debug_info    0x003d59c9     0x5bd1 build-VK_RA4M2/moddataflash.o
- .debug_info    0x003db59a     0x48a5 build-VK_RA4M2/extint.o
- .debug_info    0x003dfe3f     0x35af build-VK_RA4M2/usrsw.o
- .debug_info    0x003e33ee      0x2c2 build-VK_RA4M2/flash.o
- .debug_info    0x003e36b0      0x901 build-VK_RA4M2/flashbdev.o
- .debug_info    0x003e3fb1     0x391f build-VK_RA4M2/storage.o
- .debug_info    0x003e78d0      0x1df build-VK_RA4M2/fatfs_port.o
- .debug_info    0x003e7aaf      0x1be build-VK_RA4M2/usbd.o
- .debug_info    0x003e7c6d     0x2d58 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/common_data.o
- .debug_info    0x003ea9c5     0xc0a4 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/hal_data.o
- .debug_info    0x003f6a69      0x9f7 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/pin_data.o
- .debug_info    0x003f7460      0x747 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/vector_data.o
- .debug_info    0x003f7ba7     0x19c8 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/board.o
- .debug_info    0x003f956f      0x12d build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/delay-board.o
- .debug_info    0x003f969c     0x2ad2 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
- .debug_info    0x003fc16e      0xb29 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_hal_data.o
- .debug_info    0x003fcc97     0x119f build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_softreset.o
- .debug_info    0x003fde36     0x2afa build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
- .debug_info    0x00400930     0x18d7 build-VK_RA4M2/lorawan/system/flash/nvm_board.o
- .debug_info    0x00402207     0x1d62 build-VK_RA4M2/lorawan/system/flash/dflash_lwnvm.o
- .debug_info    0x00403f69     0x9d9f build-VK_RA4M2/lorawan/mod_lorawan.o
- .debug_info    0x0040dd08     0x8d6e build-VK_RA4M2/lorawan/mac/LoRaMac.o
- .debug_info    0x00416a76      0x9b2 build-VK_RA4M2/lorawan/mac/LoRaMacAdr.o
- .debug_info    0x00417428     0x4cbc build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
- .debug_info    0x0041c0e4      0x9e4 build-VK_RA4M2/lorawan/mac/LoRaMacCommands.o
- .debug_info    0x0041cac8      0xd9f build-VK_RA4M2/lorawan/mac/LoRaMacConfirmQueue.o
- .debug_info    0x0041d867     0x1f5c build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
- .debug_info    0x0041f7c3      0x594 build-VK_RA4M2/lorawan/mac/LoRaMacParser.o
- .debug_info    0x0041fd57      0x54d build-VK_RA4M2/lorawan/mac/LoRaMacSerializer.o
- .debug_info    0x004202a4     0x1d49 build-VK_RA4M2/lorawan/mac/region/Region.o
- .debug_info    0x00421fed     0x1acb build-VK_RA4M2/lorawan/mac/region/RegionCommon.o
- .debug_info    0x00423ab8     0x2d4e build-VK_RA4M2/lorawan/mac/region/RegionEU868.o
- .debug_info    0x00426806     0x4dba build-VK_RA4M2/lorawan/radio/sx126x/radio.o
- .debug_info    0x0042b5c0     0x33a3 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
- .debug_info    0x0042e963      0x8da build-VK_RA4M2/lorawan/peripherals/soft-se/aes.o
- .debug_info    0x0042f23d      0x5e8 build-VK_RA4M2/lorawan/peripherals/soft-se/cmac.o
- .debug_info    0x0042f825     0x156e build-VK_RA4M2/lorawan/peripherals/soft-se/soft-se.o
- .debug_info    0x00430d93      0x40c build-VK_RA4M2/lorawan/boards/mcu/utilities.o
- .debug_info    0x0043119f      0x152 build-VK_RA4M2/lorawan/system/delay.o
- .debug_info    0x004312f1      0x914 build-VK_RA4M2/lorawan/system/systime.o
- .debug_info    0x00431c05      0xe19 build-VK_RA4M2/lorawan/system/timer.o
- .debug_info    0x00432a1e     0x3188 build-VK_RA4M2/machine_audioadc.o
- .debug_info    0x00435ba6     0x58f7 build-VK_RA4M2/machine_touchpad.o
- .debug_info    0x0043b49d      0x15a build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
- .debug_info    0x0043b5f7      0x8cd build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
- .debug_info    0x0043bec4     0x31eb build-VK_RA4M2/pins_VK_RA4M2.o
- .debug_info    0x0043f0af       0xd3 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_arm_addsubdf3.o)
- .debug_info    0x0043f182       0x57 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_arm_muldivdf3.o)
- .debug_info    0x0043f1d9       0x3f C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_arm_truncdfsf2.o)
- .debug_info    0x0043f218       0x25 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_aeabi_ldivmod.o)
- .debug_info    0x0043f23d       0x24 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_aeabi_uldivmod.o)
- .debug_info    0x0043f261      0x6fc C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_udivmoddi4.o)
- .debug_info    0x0043f95d       0x3c C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_info    0x003aee9c     0x6d67 build-VK_RA4M2/machine_i2c.o
+ .debug_info    0x003b5c03     0x39fb build-VK_RA4M2/machine_spi.o
+ .debug_info    0x003b95fe     0x46f2 build-VK_RA4M2/machine_ws2812.o
+ .debug_info    0x003bdcf0     0x413f build-VK_RA4M2/machine_encoder.o
+ .debug_info    0x003c1e2f     0x3ce9 build-VK_RA4M2/machine_pin.o
+ .debug_info    0x003c5b18     0x7a87 build-VK_RA4M2/machine_rtc.o
+ .debug_info    0x003cd59f     0x5ea6 build-VK_RA4M2/modaudiomixer.o
+ .debug_info    0x003d3445     0x259c build-VK_RA4M2/modrenesas.o
+ .debug_info    0x003d59e1     0x5bd1 build-VK_RA4M2/moddataflash.o
+ .debug_info    0x003db5b2     0x48a5 build-VK_RA4M2/extint.o
+ .debug_info    0x003dfe57     0x35af build-VK_RA4M2/usrsw.o
+ .debug_info    0x003e3406      0x2c2 build-VK_RA4M2/flash.o
+ .debug_info    0x003e36c8      0x901 build-VK_RA4M2/flashbdev.o
+ .debug_info    0x003e3fc9     0x391f build-VK_RA4M2/storage.o
+ .debug_info    0x003e78e8      0x1df build-VK_RA4M2/fatfs_port.o
+ .debug_info    0x003e7ac7      0x1be build-VK_RA4M2/usbd.o
+ .debug_info    0x003e7c85     0x2d58 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/common_data.o
+ .debug_info    0x003ea9dd     0xc0a4 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/hal_data.o
+ .debug_info    0x003f6a81      0x9f7 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/pin_data.o
+ .debug_info    0x003f7478      0x747 build-VK_RA4M2/boards/VK_RA4M2/ra_gen/vector_data.o
+ .debug_info    0x003f7bbf     0x19c8 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/board.o
+ .debug_info    0x003f9587      0x12d build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/delay-board.o
+ .debug_info    0x003f96b4     0x2ad2 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/sx126x-board.o
+ .debug_info    0x003fc186      0xb29 build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_hal_data.o
+ .debug_info    0x003fccaf     0x119f build-VK_RA4M2/lorawan/boards/vk_ra4m2_sx126x/lorawan_softreset.o
+ .debug_info    0x003fde4e     0x2afa build-VK_RA4M2/lorawan/boards/ra2l1ek_sx126x/timer-board.o
+ .debug_info    0x00400948     0x18d7 build-VK_RA4M2/lorawan/system/flash/nvm_board.o
+ .debug_info    0x0040221f     0x1d62 build-VK_RA4M2/lorawan/system/flash/dflash_lwnvm.o
+ .debug_info    0x00403f81     0x9d9f build-VK_RA4M2/lorawan/mod_lorawan.o
+ .debug_info    0x0040dd20     0x8d6e build-VK_RA4M2/lorawan/mac/LoRaMac.o
+ .debug_info    0x00416a8e      0x9b2 build-VK_RA4M2/lorawan/mac/LoRaMacAdr.o
+ .debug_info    0x00417440     0x4cbc build-VK_RA4M2/lorawan/mac/LoRaMacClassB.o
+ .debug_info    0x0041c0fc      0x9e4 build-VK_RA4M2/lorawan/mac/LoRaMacCommands.o
+ .debug_info    0x0041cae0      0xd9f build-VK_RA4M2/lorawan/mac/LoRaMacConfirmQueue.o
+ .debug_info    0x0041d87f     0x1f5c build-VK_RA4M2/lorawan/mac/LoRaMacCrypto.o
+ .debug_info    0x0041f7db      0x594 build-VK_RA4M2/lorawan/mac/LoRaMacParser.o
+ .debug_info    0x0041fd6f      0x54d build-VK_RA4M2/lorawan/mac/LoRaMacSerializer.o
+ .debug_info    0x004202bc     0x1d49 build-VK_RA4M2/lorawan/mac/region/Region.o
+ .debug_info    0x00422005     0x1acb build-VK_RA4M2/lorawan/mac/region/RegionCommon.o
+ .debug_info    0x00423ad0     0x2d4e build-VK_RA4M2/lorawan/mac/region/RegionEU868.o
+ .debug_info    0x0042681e     0x4dba build-VK_RA4M2/lorawan/radio/sx126x/radio.o
+ .debug_info    0x0042b5d8     0x33a3 build-VK_RA4M2/lorawan/radio/sx126x/sx126x.o
+ .debug_info    0x0042e97b      0x8da build-VK_RA4M2/lorawan/peripherals/soft-se/aes.o
+ .debug_info    0x0042f255      0x5e8 build-VK_RA4M2/lorawan/peripherals/soft-se/cmac.o
+ .debug_info    0x0042f83d     0x156e build-VK_RA4M2/lorawan/peripherals/soft-se/soft-se.o
+ .debug_info    0x00430dab      0x40c build-VK_RA4M2/lorawan/boards/mcu/utilities.o
+ .debug_info    0x004311b7      0x152 build-VK_RA4M2/lorawan/system/delay.o
+ .debug_info    0x00431309      0x914 build-VK_RA4M2/lorawan/system/systime.o
+ .debug_info    0x00431c1d      0xe19 build-VK_RA4M2/lorawan/system/timer.o
+ .debug_info    0x00432a36     0x3188 build-VK_RA4M2/machine_audioadc.o
+ .debug_info    0x00435bbe     0x58f7 build-VK_RA4M2/machine_touchpad.o
+ .debug_info    0x0043b4b5      0x15a build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_info    0x0043b60f      0x8cd build-VK_RA4M2/lib/fsp/ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_info    0x0043bedc     0x31eb build-VK_RA4M2/pins_VK_RA4M2.o
+ .debug_info    0x0043f0c7       0xd3 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_arm_addsubdf3.o)
+ .debug_info    0x0043f19a       0x57 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_arm_muldivdf3.o)
+ .debug_info    0x0043f1f1       0x3f C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_arm_truncdfsf2.o)
+ .debug_info    0x0043f230       0x25 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_aeabi_ldivmod.o)
+ .debug_info    0x0043f255       0x24 C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_info    0x0043f279      0x6fc C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_info    0x0043f975       0x3c C:/MSYS_64/ucrt64/bin/../lib/gcc/arm-none-eabi/16.2.0/thumb/v8-m.main+fp/hard/libgcc.a(_dvmd_tls.o)
 
 .debug_abbrev   0x00000000    0x4729f
  .debug_abbrev  0x00000000      0x1bd build-VK_RA4M2/py/mpstate.o
@@ -20166,7 +20166,7 @@ LOAD linker stubs
  .debug_str     0x00059cb9        0x0 build-VK_RA4M2/machine_dac.o
                                0x672f (size before relaxing)
  .debug_str     0x00059cb9        0x0 build-VK_RA4M2/machine_i2c.o
-                               0x746a (size before relaxing)
+                               0x7484 (size before relaxing)
  .debug_str     0x00059cb9        0x0 build-VK_RA4M2/machine_spi.o
                                0x5ab6 (size before relaxing)
  .debug_str     0x00059cb9        0x0 build-VK_RA4M2/machine_ws2812.o
@@ -29325,10 +29325,12 @@ pin_P108_obj                                      build-VK_RA4M2/pins_VK_RA4M2.o
                                                   build-VK_RA4M2/machine_spi.o
 pin_P109_obj                                      build-VK_RA4M2/pins_VK_RA4M2.o
                                                   build-VK_RA4M2/machine_spi.o
+                                                  build-VK_RA4M2/machine_i2c.o
                                                   build-VK_RA4M2/ra/ra_sci_spi.o
                                                   build-VK_RA4M2/extmod/machine_pwm.o
 pin_P110_obj                                      build-VK_RA4M2/pins_VK_RA4M2.o
                                                   build-VK_RA4M2/machine_spi.o
+                                                  build-VK_RA4M2/machine_i2c.o
                                                   build-VK_RA4M2/ra/ra_sci_spi.o
                                                   build-VK_RA4M2/extmod/machine_pwm.o
 pin_P111_obj                                      build-VK_RA4M2/pins_VK_RA4M2.o
