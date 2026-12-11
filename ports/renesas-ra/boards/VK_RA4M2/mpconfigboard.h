@@ -134,6 +134,12 @@
 #define MICROPY_HW_SCI_I2C0_SCL     (pin_P100)
 #define MICROPY_HW_SCI_I2C0_SDA     (pin_P101)
 
+// SCI9 Simple IIC on P110 (SCL = RXD9) / P109 (SDA = TXD9): I2C(9).
+// Shares SCI9 with UART9 and SPI3, and the pins with SPI1 (MOSI P109, MISO P110).
+// P109 is TDO/SWO and is an output right after reset.
+#define MICROPY_HW_SCI_I2C9_SCL     (pin_P110)
+#define MICROPY_HW_SCI_I2C9_SDA     (pin_P109)
+
 // I2CTarget: IIC0 and IIC1 interrupt vectors are registered (IRQ 32-39).
 #define MICROPY_PY_MACHINE_I2C_TARGET_MAX   (2)
 
