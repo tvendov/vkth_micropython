@@ -131,6 +131,10 @@ BSP_DONT_REMOVE const fsp_vector_t g_vector_table[BSP_ICU_VECTOR_MAX_ENTRIES] BS
     [72] = encoder_compare_a_isr,  /* GPT4 CAPTURE_COMPARE_A (Compare match A) */
     [73] = encoder_compare_b_isr,  /* GPT4 CAPTURE_COMPARE_B (Compare match B) */
     [74] = adc_scan_end_isr,       /* ADC0 SCAN END (A/D scan end interrupt) */
+    [75] = sci_uart_rxi_isr,       /* SCI0 RXI (Received data full) — SCI0 simple IIC on P100/P101 */
+    [76] = sci_uart_txi_isr,       /* SCI0 TXI (Transmit data empty) */
+    [77] = sci_uart_tei_isr,       /* SCI0 TEI (Transmit end) */
+    [78] = sci_uart_eri_isr,       /* SCI0 ERI (Receive error) */
 };
 const bsp_interrupt_event_t g_interrupt_event_link_select[BSP_ICU_VECTOR_MAX_ENTRIES] =
 {
@@ -209,5 +213,9 @@ const bsp_interrupt_event_t g_interrupt_event_link_select[BSP_ICU_VECTOR_MAX_ENT
     [72] = BSP_PRV_IELS_ENUM(EVENT_GPT4_CAPTURE_COMPARE_A),  /* GPT4 CAPTURE_COMPARE_A (Compare match A) */
     [73] = BSP_PRV_IELS_ENUM(EVENT_GPT4_CAPTURE_COMPARE_B),  /* GPT4 CAPTURE_COMPARE_B (Compare match B) */
     [74] = BSP_PRV_IELS_ENUM(EVENT_ADC0_SCAN_END),           /* ADC0 SCAN END (A/D scan end interrupt) */
+    [75] = BSP_PRV_IELS_ENUM(EVENT_SCI0_RXI),                /* SCI0 RXI (Received data full) */
+    [76] = BSP_PRV_IELS_ENUM(EVENT_SCI0_TXI),                /* SCI0 TXI (Transmit data empty) */
+    [77] = BSP_PRV_IELS_ENUM(EVENT_SCI0_TEI),                /* SCI0 TEI (Transmit end) */
+    [78] = BSP_PRV_IELS_ENUM(EVENT_SCI0_ERI),                /* SCI0 ERI (Receive error) */
 };
         #endif

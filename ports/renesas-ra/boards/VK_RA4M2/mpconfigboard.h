@@ -127,13 +127,18 @@
 #define MICROPY_HW_SCI_I2C2_SCL     (pin_P301)
 #define MICROPY_HW_SCI_I2C2_SDA     (pin_P302)
 
+// SCI0 Simple IIC on P100 (SCL) / P101 (SDA) — the I2C header of NANO and FEMTO.
+// On RA4M2 these pins have NO RIIC function, so this is their only hardware I2C.
+// Its bus number 0 is hidden by RIIC0: it is selected by its pins, with any id:
+//   I2C(1, scl=Pin("P100"), sda=Pin("P101"))
+#define MICROPY_HW_SCI_I2C0_SCL     (pin_P100)
+#define MICROPY_HW_SCI_I2C0_SDA     (pin_P101)
+
 // I2CTarget: IIC0 and IIC1 interrupt vectors are registered (IRQ 32-39).
 #define MICROPY_PY_MACHINE_I2C_TARGET_MAX   (2)
 
-// I2C0 alternate pins: P100/P101 = SCL0_A/SDA0_A per RA4M2 datasheet Table 19.24.
-// Default I2C0 is P400/P401. User can select P100/P101 at runtime:
-//   I2C(0, scl=Pin("P100"), sda=Pin("P101"))
-// Note: P100/P101 are IIC0 (NOT IIC1)!
+// P100/P101 are NOT RIIC pins on RA4M2 (neither IIC0 nor IIC1): hardware I2C
+// there is SCI0 simple IIC, see MICROPY_HW_SCI_I2C0_SCL above.
 
 // SPI
 #define MICROPY_HW_SPI0_SSL         (pin_P103)

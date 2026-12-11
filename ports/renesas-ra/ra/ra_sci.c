@@ -1549,9 +1549,13 @@ void ra_sci_isr_te(uint32_t ch) {
         ra_sci_owner[idx] == sci_tei_cb_owner[idx]) {
         /* Owner-matched TEI callback — dispatch to it.
          * The callback is responsible for clearing TEIE and any other
-         * SCI bits it needs. */
-        R_BSP_IrqStatusClear(irq);
+         * SCI bits it needs.
+         * The ICU flag is cleared AFTER the callback: in simple IIC mode the
+         * source (SIMR3.IICSTIF) stays asserted until the callback clears it,
+         * and clearing the ICU flag first lets it latch again, so the handler
+         * ran twice for one START/STOP and the transfer ended with EIO. */
         sci_tei_cb[idx](ch);
+        R_BSP_IrqStatusClear(irq);
         return;
     }
     /* Default UART path */

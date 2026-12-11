@@ -8,7 +8,7 @@ extern "C" {
 
 /* Number of interrupts allocated */
 #ifndef VECTOR_DATA_IRQ_COUNT
-#define VECTOR_DATA_IRQ_COUNT    (75)
+#define VECTOR_DATA_IRQ_COUNT    (79)
 #endif
 /* ISR prototypes */
 void rtc_alarm_periodic_isr(void);
@@ -198,6 +198,14 @@ void encoder_compare_b_isr(void);
 #define GPT4_CAPTURE_COMPARE_B_IRQn          ((IRQn_Type)73)  /* GPT4 CAPTURE_COMPARE_B (Compare match B) */
 #define VECTOR_NUMBER_ADC0_SCAN_END ((IRQn_Type)74)  /* ADC0 SCAN END (A/D scan end interrupt) */
 #define ADC0_SCAN_END_IRQn          ((IRQn_Type)74)  /* ADC0 SCAN END (A/D scan end interrupt) */
+#define VECTOR_NUMBER_SCI0_RXI ((IRQn_Type)75)  /* SCI0 RXI (Received data full) */
+#define SCI0_RXI_IRQn          ((IRQn_Type)75)  /* SCI0 RXI (Received data full) */
+#define VECTOR_NUMBER_SCI0_TXI ((IRQn_Type)76)  /* SCI0 TXI (Transmit data empty) */
+#define SCI0_TXI_IRQn          ((IRQn_Type)76)  /* SCI0 TXI (Transmit data empty) */
+#define VECTOR_NUMBER_SCI0_TEI ((IRQn_Type)77)  /* SCI0 TEI (Transmit end) */
+#define SCI0_TEI_IRQn          ((IRQn_Type)77)  /* SCI0 TEI (Transmit end) */
+#define VECTOR_NUMBER_SCI0_ERI ((IRQn_Type)78)  /* SCI0 ERI (Receive error) */
+#define SCI0_ERI_IRQn          ((IRQn_Type)78)  /* SCI0 ERI (Receive error) */
 
 #ifdef __cplusplus
 }

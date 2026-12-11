@@ -86,8 +86,7 @@ static const ra_af_pin_t scl_pins[] = {
 
     { AF_I2C, 0, P204 },
     { AF_I2C, 0, P400 },
-    { AF_I2C, 1, P100 },
-    { AF_I2C, 1, P205 },
+    { AF_I2C, 1, P205 }, // RA4M2: P100 is not an RIIC pin (SCI0 simple IIC only)
 
     #elif defined(RA6M2) || defined(RA6M3)
 
@@ -137,8 +136,7 @@ static const ra_af_pin_t sda_pins[] = {
     #elif defined(RA4M2)
 
     { AF_I2C, 0, P401 },
-    { AF_I2C, 1, P101 },
-    { AF_I2C, 1, P206 },
+    { AF_I2C, 1, P206 }, // RA4M2: P101 is not an RIIC pin (SCI0 simple IIC only)
 
     #elif defined(RA6M2) || defined(RA6M3)
 

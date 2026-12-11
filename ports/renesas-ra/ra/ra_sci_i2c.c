@@ -116,7 +116,9 @@ static bool sci_i2c_calc_baud(uint32_t freq, sci_i2c_baud_t *setting) {
     sci_i2c_baud_t best = {0};
 
     for (uint32_t cks = 0; cks < 4; ++cks) {
-        uint32_t clock_divisor = 16U << (2U * cks);
+        // Simple IIC: bit rate = PCLK / (64 * 2^(2n-1) * (BRR + 1)) = PCLK / (32 * 4^n * (BRR + 1)).
+        // (It was 16 * 4^n: the bus ran at half the requested frequency.)
+        uint32_t clock_divisor = 32U << (2U * cks);
         for (uint32_t divider = 1; divider <= 256; ++divider) {
             uint32_t base_rate = pclk / (clock_divisor * divider);
             if (base_rate == 0) {
@@ -199,7 +201,11 @@ static void sci_i2c_txi_callback(uint32_t ch) {
     sci_i2c_context_t *context = &sci_i2c_context[ch];
     R_SCI0_Type *reg = context->reg;
 
-    if (reg->SISR & R_SCI0_SISR_IICACKR_Msk) {
+    // IICACKR is the target's answer only after the address or a written byte.
+    // While reading, it shows the acknowledge this controller sent itself: the
+    // NACK after the last byte is the normal end of a read, not an error.
+    if (context->state != SCI_I2C_STATE_READ &&
+        (reg->SISR & R_SCI0_SISR_IICACKR_Msk)) {
         context->error = RA_SCI_I2C_NACK;
         sci_i2c_request_stop(context);
         return;

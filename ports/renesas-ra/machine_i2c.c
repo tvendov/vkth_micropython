@@ -260,6 +260,20 @@ static void machine_i2c_async_shutdown(machine_i2c_async_obj_t *self) {
 static int i2c_read(machine_i2c_obj_t *self, uint16_t addr, uint8_t *dest, size_t len, bool stop);
 static int i2c_write(machine_i2c_obj_t *self, uint16_t addr, const uint8_t *src, size_t len, bool stop);
 
+// RIIC result as a negative errno (was always -1 = EPERM).
+static int i2c_riic_errno(xaction_error_t error) {
+    switch (error) {
+        case RA_I2C_ERROR_NACK:
+            return -MP_ENODEV;
+        case RA_I2C_ERROR_TMOF:
+            return -MP_ETIMEDOUT;
+        case RA_I2C_ERROR_BUSY:
+            return -MP_EBUSY;
+        default:
+            return -MP_EIO;
+    }
+}
+
 static int i2c_read(machine_i2c_obj_t *self, uint16_t addr, uint8_t *dest, size_t len, bool stop) {
     #if MICROPY_HW_ENABLE_SCI_I2C
     if (self->backend == MACHINE_I2C_BACKEND_SCI) {
@@ -279,7 +293,7 @@ static int i2c_read(machine_i2c_obj_t *self, uint16_t addr, uint8_t *dest, size_
     ra_i2c_xunit_init(&unit, (uint8_t *)dest, (uint32_t)len, true, (void *)NULL);
     ra_i2c_xaction_init(&action, (xaction_unit_t *)&unit, 1, (uint32_t)addr, stop);
     flag = ra_i2c_action_execute(self->i2c_inst, &action, false, DEFAULT_I2C_TIMEOUT);
-    return flag? len:-1;
+    return flag ? (int)len : i2c_riic_errno(action.m_error);
 }
 
 static int i2c_write(machine_i2c_obj_t *self, uint16_t addr, const uint8_t *src, size_t len, bool stop) {
@@ -301,7 +315,7 @@ static int i2c_write(machine_i2c_obj_t *self, uint16_t addr, const uint8_t *src,
     ra_i2c_xunit_init(&unit, (uint8_t *)src, (uint32_t)len, false, (void *)NULL);
     ra_i2c_xaction_init(&action, (xaction_unit_t *)&unit, 1, (uint32_t)addr, stop);
     flag = ra_i2c_action_execute(self->i2c_inst, &action, false, DEFAULT_I2C_TIMEOUT);
-    return flag? len:-1;
+    return flag ? (int)len : i2c_riic_errno(action.m_error);
 }
 
 // MicroPython bindings for machine API
@@ -426,7 +440,26 @@ static mp_obj_t machine_i2c_make_new(const mp_obj_type_t *type, size_t n_args, s
         mp_hal_pin_obj_t sda = mp_hal_get_pin_obj(args[ARG_sda].u_obj);
 
         if (!machine_i2c_validate_pins(self, scl, sda)) {
-            mp_raise_ValueError(MP_ERROR_TEXT("bad SCL/SDA pin"));
+            // The pins do not belong to the bus with this id. If they are the
+            // pins of an SCI simple-IIC bus, use that bus: an SCI bus whose
+            // number equals an RIIC number (SCI0 vs RIIC0) has no id of its
+            // own, and I2C(1, scl=P100, sda=P101) keeps working on RA4M2,
+            // where P100/P101 are SCI0 and not RIIC.
+            machine_i2c_obj_t *other = NULL;
+            #if MICROPY_HW_ENABLE_SCI_I2C
+            for (size_t i = 0; i < MP_ARRAY_SIZE(machine_i2c_obj); i++) {
+                machine_i2c_obj_t *candidate = &machine_i2c_obj[i];
+                if (candidate->backend == MACHINE_I2C_BACKEND_SCI &&
+                    machine_i2c_validate_pins(candidate, scl, sda)) {
+                    other = candidate;
+                    break;
+                }
+            }
+            #endif
+            if (other == NULL) {
+                mp_raise_ValueError(MP_ERROR_TEXT("bad SCL/SDA pin"));
+            }
+            self = other;
         }
 
         self->scl = scl;
