@@ -135,6 +135,12 @@ static machine_pwm_obj_t machine_pwm_obj[] = {
     #if defined(MICROPY_HW_PWM_1B_ALT)
     {{&machine_pwm_type}, R_GPT1, 0, 1, 'B', 0, 0ul, MICROPY_HW_PWM_1B_ALT},
     #endif
+    #if defined(MICROPY_HW_PWM_2A_ALT)
+    {{&machine_pwm_type}, R_GPT2, 0, 2, 'A', 0, 0ul, MICROPY_HW_PWM_2A_ALT},
+    #endif
+    #if defined(MICROPY_HW_PWM_2B_ALT)
+    {{&machine_pwm_type}, R_GPT2, 0, 2, 'B', 0, 0ul, MICROPY_HW_PWM_2B_ALT},
+    #endif
     #if defined(MICROPY_HW_PWM_4A_ALT)
     {{&machine_pwm_type}, R_GPT4, 0, 4, 'A', 0, 0ul, MICROPY_HW_PWM_4A_ALT},
     #endif
@@ -273,6 +279,9 @@ static mp_obj_t mp_machine_pwm_make_new(const mp_obj_type_t *type, size_t n_args
             } else {
                 mp_raise_msg_varg(&mp_type_ValueError, MP_ERROR_TEXT("Pin(%d) has no timer output"), self->pwm->pin);
             }
+        } else if (!ra_gpt_timer_is_pwm_pin(pin_id->pin)) {
+            // The MCU has no GPT output (GTIOCnA/B) on this pin, e.g. P106/P107 on RA4M2.
+            mp_raise_msg_varg(&mp_type_ValueError, MP_ERROR_TEXT("Pin(%q) has no PWM (GPT) output"), pin_id->name);
         } else {
             mp_raise_msg_varg(&mp_type_ValueError, MP_ERROR_TEXT("Pin(%d) is used with other peripheral"), pin_id->pin);
         }

@@ -208,32 +208,30 @@
 
 // PWM (GPT)
 // RA4M2 has GPT0-7 (GPT0-3: 32-bit, GPT4-7: 16-bit).
-// Pin selection avoids conflicts with UART0/2/7/9, I2C0/1, SPI0/1, DAC, TouchPad, LED, SW.
-// GPT3A and GPT6A have no conflict-free pins available.
-#define MICROPY_HW_PWM_0A           (pin_P107) // GTIOC0A
-#define MICROPY_HW_PWM_0B           (pin_P106) // GTIOC0B
+// Pins and signals follow the RA4M2 User's Manual R01UH0892EJ0150 rev 1.50, Tables 19.6-19.11 (PSEL 00011b).
+// P106/P107 (NANO D6/D7) have NO GPT output on RA4M2 (AGTOB0/AGTOA0 only); P409, P410, P411 have no GTIOC.
+// One GTIOC output drives one pin at a time: PWM on the second pin (_ALT) fails while the first one runs.
+// GPT0: no PWM pin on the boards (GTIOC0A: P213=XTAL, P300=SWCLK, P415; GTIOC0B: P212=EXTAL, P108=SWDIO, P414).
 #define MICROPY_HW_PWM_1A           (pin_P105) // GTIOC1A
 #define MICROPY_HW_PWM_1B           (pin_P104) // GTIOC1B
-#define MICROPY_HW_PWM_2A           (pin_P113) // GTIOC2A
-#define MICROPY_HW_PWM_2B           (pin_P114) // GTIOC2B
-// GPT3A: no conflict-free pin (P111=SPI1, P403=UART7)
+#define MICROPY_HW_PWM_1A_ALT       (pin_P109) // GTIOC1A (SPI1 MOSI when SPI(1) is used)
+#define MICROPY_HW_PWM_1B_ALT       (pin_P110) // GTIOC1B (SPI1 MISO when SPI(1) is used)
+#define MICROPY_HW_PWM_2A           (pin_P103) // GTIOC2A (SPI0 SSL when SPI(0) is used)
+#define MICROPY_HW_PWM_2B           (pin_P102) // GTIOC2B (SPI0 RSPCK when SPI(0) is used)
+#define MICROPY_HW_PWM_2A_ALT       (pin_P113) // GTIOC2A
+#define MICROPY_HW_PWM_2B_ALT       (pin_P114) // GTIOC2B
+#define MICROPY_HW_PWM_3A           (pin_P111) // GTIOC3A (SPI1 RSPCK when SPI(1) is used; P403=UART7)
 #define MICROPY_HW_PWM_3B           (pin_P112) // GTIOC3B
-#define MICROPY_HW_PWM_4A           (pin_P115) // GTIOC4A
-#define MICROPY_HW_PWM_4B           (pin_P608) // GTIOC4B (P204=LED, P301=UART2)
-#define MICROPY_HW_PWM_5A           (pin_P409) // GTIOC5A
-#define MICROPY_HW_PWM_5B           (pin_P408) // GTIOC5B
-// GPT6A: no conflict-free pin (P400=I2C0, P411=UART0, P601=UART9)
-#define MICROPY_HW_PWM_6B           (pin_P600) // GTIOC6B (P401=I2C0, P410=UART0)
-#define MICROPY_HW_PWM_7A           (pin_P304) // GTIOC7A (P603=UART9)
-// Second pins of the same GPT outputs on the board headers (FEMTO header: P109, P110, P111, P301, P302, P100).
-// One GTIOC output drives one pin at a time: PWM on the second pin fails while the first one runs.
 // GPT4 (P302/P301) is also the quadrature encoder: PWM on GPT4 and machine.Encoder exclude each other.
-#define MICROPY_HW_PWM_1A_ALT       (pin_P109) // GTIOC1A
-#define MICROPY_HW_PWM_1B_ALT       (pin_P110) // GTIOC1B
-#define MICROPY_HW_PWM_3A           (pin_P111) // GTIOC3A (SPI1 MISO when SPI(1) is used)
-#define MICROPY_HW_PWM_4A_ALT       (pin_P302) // GTIOC4A (encoder A)
-#define MICROPY_HW_PWM_4B_ALT       (pin_P301) // GTIOC4B (encoder B)
-#define MICROPY_HW_PWM_5B_ALT       (pin_P100) // GTIOC5B (I2C(1) SCL when I2C(1) is used)
+#define MICROPY_HW_PWM_4A           (pin_P115) // GTIOC4A (P205=UART4/BLE)
+#define MICROPY_HW_PWM_4B           (pin_P608) // GTIOC4B
+#define MICROPY_HW_PWM_4A_ALT       (pin_P302) // GTIOC4A (encoder A, UART2 TX, I2C(2) SDA)
+#define MICROPY_HW_PWM_4B_ALT       (pin_P301) // GTIOC4B (encoder B, UART2 RX, I2C(2) SCL)
+#define MICROPY_HW_PWM_5A           (pin_P101) // GTIOC5A (SCI0 I2C SDA when that bus is used)
+#define MICROPY_HW_PWM_5B           (pin_P100) // GTIOC5B (SCI0 I2C SCL when that bus is used)
+// GPT6A: no conflict-free pin (P400=SW1/I2C0, P407=USB_VBUS, P601=UART9)
+#define MICROPY_HW_PWM_6B           (pin_P600) // GTIOC6B (P401=I2C0/UART4 RTS; P408 is GTIOC6B too, not defined here)
+#define MICROPY_HW_PWM_7A           (pin_P304) // GTIOC7A (P603=UART9)
 #define MICROPY_HW_PWM_7B           (pin_P303) // GTIOC7B (P602=UART9)
 
 // Switch
